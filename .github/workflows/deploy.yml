@@ -1,0 +1,64 @@
+name: Publish Cookly labs
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Check out latest version for Lab 3
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build Lab 3
+        run: |
+          npm ci
+          npm run build
+          mkdir -p pages/lab3
+          cp -R dist/. pages/lab3/
+
+      - name: Check out frozen Lab 2
+        uses: actions/checkout@v7
+        with:
+          ref: dc818f1a9e7f1cc00ec4fbcb8c93d02fbc03bac7
+          path: lab2-source
+
+      - name: Build frozen Lab 2
+        working-directory: lab2-source
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble both previews
+        run: |
+          mkdir -p pages/lab2
+          cp -R lab2-source/dist/. pages/lab2/
+          printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cookly labs</title></head><body><main><h1>Cookly labs</h1><ul><li><a href="lab2/">Lab 2: HTML structure</a></li><li><a href="lab3/">Lab 3: Styled website</a></li></ul></main></body></html>' > pages/index.html
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages
+
+      - uses: actions/deploy-pages@v5
+        id: publish
