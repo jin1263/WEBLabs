@@ -1,30 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<%= t.meta.cookbook.description %>" data-i18n-content="meta.cookbook.description">
-    <title data-i18n="meta.cookbook.title"><%= t.meta.cookbook.title %></title>
+        <html lang="en">
+        <head>
+          <%- include('src/components/head.ejs') %>
+        </head>
+        <body class="ck-page ck-page--cookbook">
+          <%- include('src/components/header.ejs') %>
+          <main class="ck-main" id="main-content" tabindex="-1">
 
-</head>
-<body>
-    <%- include('src/components/header.ejs', { activePage: 'cookbook' }) %>
-    <main class="cookbook" id="main-content" tabindex="-1">
-        <header class="cookbook__intro">
-            <h1 class="cookbook__title" data-i18n="cookbook.title"><%= t.cookbook.title %></h1>
-            <p class="cookbook__description" data-i18n="cookbook.intro"><%= t.cookbook.intro %></p>
-            <%- include('src/components/search.ejs', { searchId: 'catalog-search' }) %>
-        </header>
-        <%- include('src/components/filters.ejs', { filterPage: 'cookbook' }) %>
-        <section class="cookbook__results" aria-labelledby="results-title">
-            <h2 class="cookbook__subtitle" id="results-title" data-i18n="cookbook.results"><%= t.cookbook.results %></h2>
-            <%- include('src/components/recipe-list.ejs', { listId: 'results', count: 8 }) %>
-            <details class="more-recipes">
-                <summary class="more-recipes__summary" data-i18n="common.seeMore"><%= t.common.seeMore %></summary>
-                <%- include('src/components/recipe-list.ejs', { listId: 'more-results', count: 4 }) %>
-            </details>
-        </section>
-    </main>
-    <%- include('src/components/footer.ejs') %>
-</body>
-</html>
+<section class="ck-catalog-intro" aria-labelledby="cookbook-title">
+  <h1 class="ck-catalog-intro__title" id="cookbook-title" data-i18n="cookbook.title"><%= t.cookbook.title %></h1>
+  <p data-i18n="cookbook.intro"><%= t.cookbook.intro %></p>
+  <%- include('src/components/search.ejs', { searchId: 'cookbook-search' }) %>
+</section>
+<%- include('src/components/filters.ejs', { filterPage: 'cookbook' }) %>
+<section class="ck-collection" aria-labelledby="finds-title">
+  <div class="ck-section-heading">
+  <h2 class="ck-collection__title" id="finds-title" data-i18n="cookbook.finds"><%= t.cookbook.finds %></h2>
+  </div>
+  <%- include('src/components/recipe-list.ejs', { cards: [...recipes, ...recipes, ...recipes, ...recipes], listId: 'finds' }) %>
+  <%- include('src/components/load-more.ejs', { listId: 'finds', moreCards: recipes }) %>
+</section>
+
+          </main>
+          <%- include('src/components/footer.ejs') %>
+        </body>
+        </html>

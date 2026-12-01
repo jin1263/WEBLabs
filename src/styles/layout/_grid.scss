@@ -1,0 +1,34 @@
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.ck-main {
+  @include m.container;
+  flex: 1;
+  min-width: 0;
+  padding-block: f.space(8) f.space(16);
+}
+.ck-grid {
+  @include m.row;
+}
+.ck-grid__col {
+  @include m.col;
+}
+.ck-grid__col--half {
+  @include m.respond(tablet) {
+    @include m.col(6);
+  }
+}
+.ck-grid__col--third {
+  @include m.respond(desktop) {
+    @include m.col(4);
+  }
+}
+@include m.respond(tablet) {
+  .ck-main {
+    padding-block: f.space(12) f.space(20);
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss"
+  ],
+  "plugins": [
+    "stylelint-order"
+  ],
+  "rules": {
+    "selector-class-pattern": "^(ck|u)-[a-z0-9-]+(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+    "selector-max-specificity": null,
+    "no-descending-specificity": null,
+    "scss/dollar-variable-pattern": null,
+    "scss/at-mixin-pattern": null,
+    "scss/at-function-pattern": null,
+    "scss/operator-no-unspaced": null,
+    "media-feature-range-notation": "prefix",
+    "at-rule-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "order/properties-alphabetical-order": true
+  }
+}

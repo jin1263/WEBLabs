@@ -1,10 +1,16 @@
-<article class="recipe-card" aria-labelledby="<%= cardId %>-title">
-    <%- include('responsive-image.ejs', { image: recipe.image, alt: '', altKey: null, eager: false }) %>
-    <h3 class="recipe-card__title" id="<%= cardId %>-title" data-i18n="recipe.title"><%= recipe.title %></h3>
-    <ul class="recipe-card__tags">
-        <% recipe.tags.forEach((tag) => { %>
-        <li class="recipe-card__tag" data-i18n="tags.<%= tag %>"><%= t.tags[tag] %></li>
-        <% }); %>
-    </ul>
-    <a class="recipe-card__link" href="<%= recipe.href %>" aria-describedby="<%= cardId %>-title" data-i18n="common.readMore"><%= t.common.readMore %></a>
+<article class="ck-card" aria-labelledby="<%= cardId %>-title">
+  <%- include('save-button.ejs', { titleId: cardId + '-title', extraClass: 'ck-save--bookmark ck-card__bookmark' }) %>
+  <%- include('responsive-image.ejs', { image: card.image, alt: t.recipes[card.slug].imageAlt, altKey: 'recipes.' + card.slug + '.imageAlt', sizes: '(min-width: 1344px) 302px, (min-width: 1280px) calc((100vw - 136px) / 4), (min-width: 768px) calc((100vw - 88px) / 2), calc((100vw - 44px) / 2)', width: 320, height: 214, eager: false }) %>
+  <div class="ck-card__body">
+  <h3 class="ck-card__title" id="<%= cardId %>-title" data-i18n="recipes.<%= card.slug %>.title"><%= t.recipes[card.slug].title %></h3>
+  <p class="ck-card__time"><svg class="ck-card__time-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><time datetime="PT<%= card.time %>M" data-i18n="recipes.<%= card.slug %>.duration"><%= t.recipes[card.slug].duration %></time></p>
+  <ul class="ck-card__tags">
+    <% for (const tag of card.tags) { %><li class="ck-card__tag" data-i18n="tags.<%= tag %>"><%= t.tags[tag] %></li><% } %>
+  </ul>
+  <div class="ck-card__actions">
+  <form class="ck-card__action" action="./recipe.html" method="get">
+    <button class="ck-card__button" type="submit" aria-describedby="<%= cardId %>-title" data-i18n="recipe.viewRecipe"><%= t.recipe.viewRecipe %></button>
+  </form>
+  </div>
+  </div>
 </article>

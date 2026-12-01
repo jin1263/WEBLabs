@@ -1,11 +1,18 @@
-<a class="skip-link" href="#main-content" data-i18n="navigation.skip"><%= t.navigation.skip %></a>
-<header class="header">
-    <a class="header__logo" href="index.html">Cookly</a>
-    <nav class="nav" aria-label="<%= t.navigation.label %>" data-i18n-aria-label="navigation.label">
-        <ul class="nav__list">
-            <li><a class="nav__link" href="index.html" aria-current="<%= activePage === 'home' ? 'page' : 'false' %>" data-i18n="navigation.home"><%= t.navigation.home %></a></li>
-            <li><a class="nav__link" href="cookbook.html" aria-current="<%= activePage === 'cookbook' ? 'page' : 'false' %>" data-i18n="navigation.cookbook"><%= t.navigation.cookbook %></a></li>
-            <li><a class="nav__link" href="saved.html" aria-current="<%= activePage === 'saved' ? 'page' : 'false' %>" data-i18n="navigation.saved"><%= t.navigation.saved %></a></li>
-        </ul>
+<a class="ck-skip-link" href="#main-content" data-i18n="navigation.skip"><%= t.navigation.skip %></a>
+<header class="ck-header">
+  <div class="ck-header__inner">
+    <a class="ck-header__logo" href="./index.html" aria-label="<%= t.brand.home %>" data-i18n-aria-label="brand.home"><%= t.brand.name %></a>
+    <input class="ck-header__toggle" type="checkbox" id="navigation-toggle" aria-label="<%= t.navigation.toggle %>" aria-controls="main-navigation" data-i18n-aria-label="navigation.toggle">
+    <label class="ck-header__menu-button" for="navigation-toggle" title="<%= t.navigation.menuTitle %>">
+      <%- include('menu-icon.ejs') %>
+      <span class="u-visually-hidden" data-i18n="navigation.menu"><%= t.navigation.menu %></span>
+    </label>
+    <nav class="ck-nav" id="main-navigation" aria-label="<%= t.navigation.main %>" data-i18n-aria-label="navigation.main">
+      <ul class="ck-nav__list">
+        <% for (const link of [{ key: 'home', file: 'index.html' }, { key: 'cookbook', file: 'cookbook.html' }, { key: 'saved', file: 'saved.html' }]) { %>
+        <li class="ck-nav__item"><a class="ck-nav__link" href="./<%= link.file %>"<% if (page.key === link.key) { %> aria-current="page"<% } %> data-i18n="navigation.<%= link.key %>"><%= t.navigation[link.key] %></a></li>
+        <% } %>
+      </ul>
     </nav>
+  </div>
 </header>

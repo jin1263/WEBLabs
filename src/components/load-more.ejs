@@ -1,0 +1,7 @@
+<div class="ck-more">
+  <button class="ck-more__button" type="button" aria-controls="<%= listId %>-list" data-load-more data-template="<%= listId %>-more-template" data-status="<%= listId %>-more-status" data-batch-size="4" data-loaded-message="<%= t.common.loadMoreStatus %>" data-i18n="recipe.seeMore" hidden><%= t.recipe.seeMore %></button>
+  <p class="ck-more__status u-visually-hidden" id="<%= listId %>-more-status" role="status"></p>
+  <template id="<%= listId %>-more-template">
+    <%- include('recipe-list.ejs', { cards: moreCards, listId: 'more-' + listId }) %>
+  </template>
+</div>

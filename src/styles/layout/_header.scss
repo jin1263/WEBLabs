@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+
+.ck-header {
+    background: v.$surface-raised;
+    &__inner {
+        @include m.container;
+        @include m.flex(space-between, center, 12px);
+        flex-wrap: wrap;
+        padding-block: f.space(small);
+        position: relative;
+    }
+    &__logo {
+        @include m.text-role(h1);
+        flex-grow: 1;
+        text-decoration: none;
+    }
+    &__toggle {
+        cursor: pointer;
+        height: v.$touch-height;
+        inset-block-start: f.space(small);
+        inset-inline-end: 0;
+        margin: 0;
+        opacity: 0;
+        position: absolute;
+        width: v.$touch-height;
+        z-index: 2;
+    }
+    &__menu-button {
+        @include m.flex(center, center, 0);
+        border: 1px solid f.tint(v.$text, 0.3);
+        border-radius: v.$radius-small;
+        cursor: pointer;
+        height: v.$touch-height;
+        width: v.$touch-height;
+    }
+    :where(&__toggle:focus-visible) ~ &__menu-button {
+        outline: 3px solid v.$text;
+        outline-offset: 4px;
+    }
+    @include m.respond(tablet) {
+        &__toggle,
+        &__menu-button {
+            display: none;
+        }
+    }
+}
+
+.ck-nav {
+    display: none;
+    width: 100%;
+    &__list {
+        @include m.flex(flex-start, stretch, 8px);
+        flex-direction: column;
+        list-style: none;
+    }
+    &__link {
+        @include m.text-role(h2);
+        color: v.$text;
+        display: block;
+        min-height: v.$touch-height;
+        padding: f.space(2) 0;
+        text-decoration: none;
+        &:where(:hover, [aria-current='page']) {
+            color: v.$accent;
+        }
+    }
+    @include m.respond(tablet) {
+        display: block;
+        width: auto;
+        &__list {
+            align-items: center;
+            flex-direction: row;
+            gap: f.space(8);
+        }
+        &__link {
+            padding: 0;
+        }
+    }
+}
+
+:where(.ck-header__toggle:checked) ~ .ck-nav {
+    display: block;
+}

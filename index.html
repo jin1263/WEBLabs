@@ -1,34 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<%= t.meta.home.description %>" data-i18n-content="meta.home.description">
-    <title data-i18n="meta.home.title"><%= t.meta.home.title %></title>
+        <html lang="en">
+        <head>
+          <%- include('src/components/head.ejs') %>
+        </head>
+        <body class="ck-page ck-page--index">
+          <%- include('src/components/header.ejs') %>
+          <main class="ck-main" id="main-content" tabindex="-1">
 
-</head>
-<body>
-    <%- include('src/components/header.ejs', { activePage: 'home' }) %>
-    <main class="home" id="main-content" tabindex="-1">
-        <section class="hero" aria-labelledby="home-title">
-            <h1 class="hero__title" id="home-title" data-i18n="home.title"><%= t.home.title %></h1>
-            <p class="hero__description" data-i18n="home.intro"><%= t.home.intro %></p>
-            <a class="hero__link" href="cookbook.html" data-i18n="home.discover"><%= t.home.discover %></a>
-            <section class="hero__search" aria-labelledby="home-search-title">
-                <h2 class="hero__subtitle" id="home-search-title" data-i18n="home.searchTitle"><%= t.home.searchTitle %></h2>
-                <p class="hero__text" data-i18n="home.searchIntro"><%= t.home.searchIntro %></p>
-                <%- include('src/components/search.ejs', { searchId: 'home-search' }) %>
-            </section>
-        </section>
-        <section class="home__popular" aria-labelledby="popular-title">
-            <h2 class="home__section-title" id="popular-title" data-i18n="home.popular"><%= t.home.popular %></h2>
-            <%- include('src/components/recipe-list.ejs', { listId: 'popular', count: 4 }) %>
-        </section>
-        <section class="home__recent" aria-labelledby="recent-title">
-            <h2 class="home__section-title" id="recent-title" data-i18n="home.recent"><%= t.home.recent %></h2>
-            <%- include('src/components/recipe-list.ejs', { listId: 'recent', count: 4 }) %>
-        </section>
-    </main>
-    <%- include('src/components/footer.ejs') %>
-</body>
-</html>
+<section class="ck-hero" aria-labelledby="home-title">
+  <div class="ck-hero__content">
+  <p class="ck-eyebrow" data-i18n="home.eyebrow"><%= t.home.eyebrow %></p>
+  <h1 class="ck-hero__title" id="home-title" data-i18n="home.title"><%= t.home.title %></h1>
+  <p class="ck-hero__intro" data-i18n="home.intro"><%= t.home.intro %></p>
+  <a class="ck-hero__link" href="./cookbook.html" data-i18n="home.discover"><%= t.home.discover %></a>
+  </div>
+  <section class="ck-hero__search" aria-labelledby="home-search-title">
+    <h2 class="ck-hero__subtitle" id="home-search-title" data-i18n="home.searchTitle"><%= t.home.searchTitle %></h2>
+    <p data-i18n="home.searchIntro"><%= t.home.searchIntro %></p>
+    <%- include('src/components/search.ejs', { searchId: 'home-search' }) %>
+  </section>
+</section>
+<section class="ck-collection" aria-labelledby="popular-title">
+  <div class="ck-section-heading">
+  <h2 class="ck-collection__title" id="popular-title" data-i18n="home.popular"><%= t.home.popular %></h2>
+  <a class="ck-section-heading__link" href="./cookbook.html" data-i18n="home.browseAll"><%= t.home.browseAll %></a>
+  </div>
+  <%- include('src/components/recipe-list.ejs', { cards: recipes, listId: 'popular' }) %>
+</section>
+<section class="ck-collection" aria-labelledby="recent-title">
+  <div class="ck-section-heading">
+  <h2 class="ck-collection__title" id="recent-title" data-i18n="home.recent"><%= t.home.recent %></h2>
+  </div>
+  <%- include('src/components/recipe-list.ejs', { cards: recipes.toReversed(), listId: 'recent' }) %>
+</section>
+
+          </main>
+          <%- include('src/components/footer.ejs') %>
+        </body>
+        </html>

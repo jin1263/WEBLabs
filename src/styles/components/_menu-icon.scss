@@ -1,0 +1,36 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+
+.ck-menu-icon {
+    display: flex;
+    flex-direction: column;
+    gap: f.space(1);
+    width: f.rem(20px);
+    &__line {
+        background: currentcolor;
+        display: block;
+        height: 2px;
+        transition:
+            opacity v.$duration,
+            transform v.$duration;
+        width: 100%;
+    }
+}
+:where(.ck-header__toggle:checked) ~ :where(.ck-header__menu-button) .ck-menu-icon__line--top,
+:where(.ck-filter-panel__toggle:checked)
+    ~ :where(.ck-filter-panel__button)
+    .ck-menu-icon__line--top {
+    transform: translateY(f.space(compact)) rotate(45deg);
+}
+:where(.ck-header__toggle:checked) ~ :where(.ck-header__menu-button) .ck-menu-icon__line--middle,
+:where(.ck-filter-panel__toggle:checked)
+    ~ :where(.ck-filter-panel__button)
+    .ck-menu-icon__line--middle {
+    opacity: 0;
+}
+:where(.ck-header__toggle:checked) ~ :where(.ck-header__menu-button) .ck-menu-icon__line--bottom,
+:where(.ck-filter-panel__toggle:checked)
+    ~ :where(.ck-filter-panel__button)
+    .ck-menu-icon__line--bottom {
+    transform: translateY(calc(-1 * #{f.space(compact)})) rotate(-45deg);
+}

@@ -1,26 +1,40 @@
 {
-  "name": "lab2",
+  "name": "cookly-lab3",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev:api": "json-server --watch api/db.json --routes api/routes.json --host 127.0.0.1 --port 5174",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:api\"",
     "lint": "eslint .",
     "validate": "html-validate \"dist/*.html\"",
-    "build": "npm run lint && vite build && npm run validate",
-    "preview": "vite preview"
+    "build": "npm run lint && npm run lint:styles && vite build && npm run lint:css && npm run validate",
+    "build:vite": "npm run build",
+    "preview": "vite preview --host 127.0.0.1",
+    "preview:vite": "npm run preview",
+    "lint:styles": "stylelint \"src/styles/**/*.scss\"",
+    "format:styles": "prettier --write \"src/styles/**/*.scss\"",
+    "lint:css": "stylelint \"dist/assets/*.css\" --config .stylelint-css.json"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-    "@eslint/js": "^9.0.0",
+    "concurrently": "^8.2.2",
     "ejs": "^3.1.10",
-    "eslint": "^9.0.0",
+    "eslint": "^9.8.0",
     "globals": "^16.0.0",
-    "html-validate": "^11.21.1",
-    "vite": "^8.3.8",
-    "vite-plugin-ejs": "^2.0.0"
+    "html-validate": "^10.0.0",
+    "json-server": "^0.17.4",
+    "prettier": "^3.10.1",
+    "sass": "^1.80.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "@fontsource/istok-web": "^5.3.0",
+    "axios": "^1.7.2",
+    "dayjs": "^1.11.11"
   }
 }

@@ -1,0 +1,99 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as v;
+@use 'functions' as f;
+@mixin respond($breakpoint) {
+  @if not map.has-key(v.$breakpoints, $breakpoint) {
+    @error 'Unknown breakpoint: #{$breakpoint}';
+  }
+  @media (min-width: map.get(v.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+@mixin container($width: v.$container-width) {
+  margin-inline: auto;
+  width: min(calc(100% - 32px), #{$width});
+  @include respond(tablet) {
+    width: min(calc(100% - 64px), #{$width});
+  }
+}
+@mixin flex($justify: flex-start, $align: center, $gap: 16px) {
+  align-items: $align;
+  display: flex;
+  gap: f.rem($gap);
+  justify-content: $justify;
+}
+@mixin grid($columns: 1, $gap: v.$gutter) {
+  display: grid;
+  gap: f.rem($gap);
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+}
+
+// Custom 12-column grid, with adjustable gutters.
+@mixin row($gutters: v.$gutter) {
+  @include grid(12, $gutters);
+}
+@mixin col($span: 12) {
+  grid-column: span $span;
+  min-width: 0;
+  @if not math.is-unitless($span) or $span < 1 or $span > 12 {
+    @error 'Column span must be from 1 to 12';
+  }
+}
+@mixin type($size: 16px, $weight: 400, $line-height: 1.5) {
+  font-size: f.rem($size);
+  font-weight: $weight;
+  line-height: $line-height;
+}
+@mixin panel($padding: 24px) {
+  background: v.$surface-raised;
+  border: 1px solid f.tint(v.$text, 0.12);
+  border-radius: v.$radius;
+  padding: f.rem($padding);
+}
+@mixin button($filled: true) {
+  @include flex(center, center, 8px);
+  @include type(20px, 700, 1.25);
+  border: 2px solid v.$accent;
+  border-radius: v.$radius-small;
+  color: v.$text;
+  cursor: pointer;
+  display: inline-flex;
+  min-height: 48px;
+  padding: f.rem(12px) f.rem(24px);
+  text-align: center;
+  text-decoration: none;
+  transition: transform v.$duration;
+  &:where(:hover) {
+    box-shadow: 0 0 0 3px f.tint(v.$accent, 0.25);
+    transform: translateY(-2px);
+  }
+  &:where(:active) {
+    transform: translateY(0);
+  }
+  @if $filled {
+    background: v.$accent;
+  } @else {
+    background: transparent;
+  }
+}
+@mixin heading {
+  @include text-role(h1);
+}
+
+// Exact named text styles from Figma; Auto line height maps to font metrics.
+@mixin text-role($role) {
+  $mobile: map.get(v.$type-mobile, $role);
+  $desktop: map.get(v.$type-desktop, $role);
+  @if not $mobile or not $desktop {
+    @error 'Unknown text role: #{$role}';
+  }
+  font-size: f.rem(map.get($mobile, size));
+  font-style: map.get($mobile, style);
+  font-weight: map.get($mobile, weight);
+  letter-spacing: normal;
+  line-height: normal;
+  @include respond(tablet) {
+    font-size: f.rem(map.get($desktop, size));
+  }
+}

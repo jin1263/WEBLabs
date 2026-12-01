@@ -1,0 +1,16 @@
+<% if (extraClass.includes('ck-save--bookmark')) { %>
+<label class="ck-save <%= extraClass %>" title="<%= t.recipe.saveRecipe %>">
+  <input class="ck-save__toggle" type="checkbox" aria-label="<%= t.recipe.saveRecipe %>" aria-describedby="<%= titleId %>" data-i18n-aria-label="recipe.saveRecipe">
+  <svg class="ck-save__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M5 3h14v18l-7-4-7 4V3Z"></path>
+  </svg>
+  <span class="ck-save__label" data-i18n="recipe.saveRecipe"><%= t.recipe.saveRecipe %></span>
+</label>
+<% } else { %>
+<button class="ck-save<%= extraClass ? ' ' + extraClass : '' %>" type="button" aria-label="<%= t.recipe.saveRecipe %>" aria-describedby="<%= titleId %>" title="<%= t.recipe.saveRecipe %>" data-i18n-aria-label="recipe.saveRecipe">
+  <svg class="ck-save__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M6 4h12v17l-6-4-6 4V4Z"></path>
+  </svg>
+  <span class="ck-save__label" data-i18n="recipe.saveRecipe"><%= t.recipe.saveRecipe %></span>
+</button>
+<% } %>

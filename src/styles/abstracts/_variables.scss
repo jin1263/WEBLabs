@@ -1,0 +1,103 @@
+// Exact Figma colors. Accent follows the Color/Accent variable selected by Anna.
+$surface: #121039;
+$surface-raised: #2a275a;
+$text: #fff;
+$accent: #b234fb;
+$error: #d20000;
+$font-family: 'Istok Web', sans-serif;
+$type-mobile: (
+  h1: (
+    size: 32px,
+    weight: 700,
+    style: normal,
+  ),
+  h2: (
+    size: 24px,
+    weight: 700,
+    style: normal,
+  ),
+  h3: (
+    size: 20px,
+    weight: 400,
+    style: normal,
+  ),
+  body: (
+    size: 16px,
+    weight: 400,
+    style: normal,
+  ),
+  caption: (
+    size: 16px,
+    weight: 400,
+    style: italic,
+  ),
+);
+$type-desktop: (
+  h1: (
+    size: 36px,
+    weight: 700,
+    style: normal,
+  ),
+  h2: (
+    size: 32px,
+    weight: 700,
+    style: normal,
+  ),
+  h3: (
+    size: 24px,
+    weight: 400,
+    style: normal,
+  ),
+  body: (
+    size: 20px,
+    weight: 400,
+    style: normal,
+  ),
+  caption: (
+    size: 20px,
+    weight: 400,
+    style: italic,
+  ),
+);
+$container-width: 1280px;
+$gutter: 24px;
+$radius: 16px;
+$radius-small: 8px;
+$breakpoints: (
+  mobile: 390px,
+  tablet: 768px,
+  desktop: 1280px,
+);
+$spacing: (
+  fine: 2px,
+  0: 0px,
+  1: 4px,
+  2: 8px,
+  3: 12px,
+  4: 16px,
+  5: 20px,
+  6: 24px,
+  7: 28px,
+  8: 32px,
+  10: 40px,
+  12: 48px,
+  14: 56px,
+  16: 64px,
+  18: 72px,
+  20: 80px,
+  compact: 6px,
+  tag: 9px,
+  snug: 10px,
+  chip-y: 11px,
+  chip-x: 13px,
+  small: 14px,
+  nav-y: 18px,
+  step: 52px,
+);
+$duration: 180ms;
+$control-height: 48px;
+$input-height: 52px;
+$touch-height: 44px;
+$sidebar-width: 300px;
+$search-width: 760px;
+$step-size: 36px;

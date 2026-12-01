@@ -1,8 +1,11 @@
-# Images
+# Photo sources
 
-Serving illustrations from Unsplash:
-- Pasta: https://images.unsplash.com/photo-1473093226795-af9932fe5856
-- Salad: https://images.unsplash.com/photo-1512621776951-a57141f2eefd
-
+Illustrative food photography from Unsplash; downloaded for local use.
 License: https://unsplash.com/license
-Each image has local JPEG and WebP variants at 320, 640 and 960 pixels wide.
+
+These are serving illustrations, not photographs of the exact sample recipe.
+
+- pasta: https://images.unsplash.com/photo-1473093226795-af9932fe5856
+- salad: https://images.unsplash.com/photo-1512621776951-a57141f2eefd
+- bowl: https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38
+- soup: https://images.unsplash.com/photo-1547592180-85f173990554

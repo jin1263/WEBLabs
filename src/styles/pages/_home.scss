@@ -1,0 +1,45 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-hero {
+  @include m.grid(1, 32px);
+  padding-block: f.space(4) f.space(12);
+  &__title {
+    @include m.text-role(h1);
+    max-width: 18ch;
+  }
+  &__intro {
+    margin-block: f.space(5) f.space(7);
+    max-width: 36ch;
+  }
+  &__link {
+    @include m.button;
+  }
+  &__search {
+    @include m.panel;
+    align-self: center;
+  }
+  &__subtitle {
+    margin-bottom: f.space(3);
+  }
+  :where(&__search) .ck-search {
+    margin-top: f.space(6);
+  }
+  @include m.respond(tablet) {
+    gap: f.space(10);
+    grid-template-columns: 1.05fr 1fr;
+    padding-block: f.space(6) f.space(16);
+  }
+  @include m.respond(desktop) {
+    gap: f.space(18);
+    &__search {
+      padding: f.space(8);
+    }
+  }
+}
+.ck-collection {
+  margin-top: f.space(12);
+  &__title {
+    @include m.text-role(h2);
+  }
+}

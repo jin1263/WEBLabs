@@ -1,0 +1,65 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+
+.ck-save {
+    @include m.button(false);
+    @include m.type(14px, 700, 1.25);
+    background: v.$surface;
+    min-height: v.$step-size;
+    padding: f.space(compact) f.space(snug);
+    width: fit-content;
+
+    &--bookmark {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        color: v.$text;
+        height: v.$touch-height;
+        min-height: v.$touch-height;
+        padding: f.space(2);
+        transform: none;
+        transition: none;
+        width: v.$touch-height;
+    }
+
+    &__icon {
+        flex-shrink: 0;
+        height: 16px;
+        width: 16px;
+    }
+
+    :where(&--bookmark) &__icon {
+        fill: none;
+        filter: drop-shadow(0 1px 2px #{f.tint(v.$surface, 0.85)});
+        height: 25px;
+        stroke: v.$text;
+        width: 25px;
+    }
+
+    :where(&--bookmark:has(.ck-save__toggle:checked)) &__icon {
+        fill: v.$text;
+    }
+
+    &--bookmark:where(:has(.ck-save__toggle:focus-visible)) {
+        outline: 3px solid v.$text;
+        outline-offset: 4px;
+    }
+
+    &__toggle {
+        border: 0;
+        cursor: pointer;
+        height: 100%;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        position: absolute;
+        width: 100%;
+        z-index: 2;
+    }
+
+    :where(&--bookmark) &__label {
+        display: none;
+    }
+
+}

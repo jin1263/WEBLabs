@@ -1,0 +1,119 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-filters {
+    @include m.panel;
+    margin-block: 0;
+    &__title {
+        @include m.text-role(h3);
+        display: none;
+        margin-bottom: f.space(6);
+        @include m.respond(desktop) {
+            display: block;
+        }
+    }
+    &__fields {
+        @include m.grid(1, 24px);
+    }
+    &__legend {
+        @include m.type(16px, 700);
+        margin-bottom: f.space(4);
+    }
+    &__options {
+        @include m.flex(flex-start, center, 8px);
+        flex-wrap: wrap;
+    }
+    &__option {
+        position: relative;
+    }
+    &__checkbox {
+        height: 1px;
+        opacity: 0;
+        position: absolute;
+        width: 1px;
+    }
+    &__label {
+        @include m.type(14px);
+        border: 1px solid f.tint(v.$text, 0.3);
+        border-radius: v.$radius-small;
+        cursor: pointer;
+        display: block;
+        min-height: v.$touch-height;
+        padding: f.space(chip-y) f.space(chip-x);
+    }
+    :where(&__checkbox:checked) + &__label {
+        background: v.$surface;
+        border-color: v.$accent;
+        box-shadow: inset 0 0 0 2px v.$accent;
+    }
+    :where(&__checkbox:focus-visible) + &__label {
+        outline: 3px solid v.$text;
+        outline-offset: 3px;
+    }
+    &__label:where(:hover) {
+        background: v.$surface;
+    }
+    &__actions {
+        @include m.flex(flex-start, center, 12px);
+        flex-wrap: wrap;
+        margin-top: f.space(6);
+    }
+    &__button {
+        @include m.button;
+    }
+    &__button--secondary {
+        @include m.button(false);
+        font-size: 16px;
+    }
+    @include m.respond(tablet) {
+        &__fields {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
+
+.ck-filter-panel {
+    margin-block: f.space(8) f.space(12);
+    position: relative;
+    &__toggle {
+        cursor: pointer;
+        height: v.$touch-height;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        margin: 0;
+        opacity: 0;
+        position: absolute;
+        width: v.$touch-height;
+    }
+    &__button {
+        @include m.flex(space-between, center, 16px);
+        @include m.text-role(h3);
+        border: 1px solid v.$accent;
+        border-radius: v.$radius-small;
+        cursor: pointer;
+        min-height: v.$touch-height;
+        padding: f.space(2) f.space(4);
+        width: fit-content;
+    }
+    &__content {
+        display: none;
+        margin-top: f.space(4);
+    }
+    :where(&__toggle:checked) ~ &__content {
+        display: block;
+    }
+    :where(&__toggle:focus-visible) ~ &__button {
+        outline: 3px solid v.$text;
+        outline-offset: 4px;
+    }
+    @include m.respond(desktop) {
+        &__toggle,
+        &__button {
+            display: none;
+        }
+        &__content {
+            display: block;
+            margin-top: 0;
+        }
+    }
+}

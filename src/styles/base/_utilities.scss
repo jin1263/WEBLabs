@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+@each $step, $value in v.$spacing {
+  .u-mt-#{$step} {
+    margin-top: f.rem($value);
+  }
+  .u-mb-#{$step} {
+    margin-bottom: f.rem($value);
+  }
+  .u-p-#{$step} {
+    padding: f.rem($value);
+  }
+  .u-gap-#{$step} {
+    gap: f.rem($value);
+  }
+}
+.u-visually-hidden {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.u-hidden {
+  display: none !important;
+}
+.u-mobile-only {
+  @include m.respond(tablet) {
+    display: none !important;
+  }
+}
+.u-desktop-only {
+  display: none !important;
+  @include m.respond(desktop) {
+    display: initial !important;
+  }
+}

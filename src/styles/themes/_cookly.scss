@@ -1,0 +1,9 @@
+@use '../abstracts/variables' as v;
+:root {
+  accent-color: v.$accent;
+  color-scheme: dark;
+}
+body {
+  background: v.$surface;
+  color: v.$text;
+}

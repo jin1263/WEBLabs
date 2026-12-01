@@ -1,0 +1,138 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-picture {
+    border-radius: v.$radius-small;
+    display: block;
+    overflow: hidden;
+}
+.ck-picture__image {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+.ck-recipe-list {
+    @include m.row(12px);
+    list-style: none;
+    &__item {
+        @include m.col(6);
+    }
+    @include m.respond(tablet) {
+        gap: f.space(6);
+        &__item {
+            @include m.col(6);
+        }
+    }
+    @include m.respond(desktop) {
+        &__item {
+            @include m.col(3);
+        }
+    }
+}
+.ck-card {
+    @include m.panel(0);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    transition: transform v.$duration;
+
+    &__bookmark {
+        inset-block-start: f.space(3);
+        inset-inline-end: f.space(3);
+        position: absolute;
+        z-index: 1;
+    }
+    &:where(:hover, :focus-within) {
+        border-color: v.$accent;
+        box-shadow: 0 8px 24px f.tint(v.$accent, 0.2);
+        transform: translateY(-4px);
+    }
+    :where(&) .ck-picture {
+        aspect-ratio: 8 / 5;
+        border-radius: 0;
+    }
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: f.space(3);
+    }
+    &__title {
+        @include m.text-role(h3);
+    }
+    &__time {
+        @include m.type(14px);
+        @include m.flex(flex-start, center, 8px);
+        margin-block: f.space(3);
+    }
+    &__time-icon {
+        height: 16px;
+        width: 16px;
+    }
+    &__tags {
+        @include m.flex(flex-start, center, 4px);
+        flex-wrap: wrap;
+        list-style: none;
+        margin-bottom: f.space(3);
+    }
+    &__tag {
+        @include m.type(12px);
+        border: 1px solid f.tint(v.$text, 0.25);
+        border-radius: 4px;
+        font-style: italic;
+        padding: f.space(fine) f.space(compact);
+    }
+    &__actions {
+        @include m.flex(flex-start, center, 8px);
+        flex-wrap: wrap;
+        margin-top: auto;
+    }
+    &__action {
+        margin: 0;
+    }
+    &__button {
+        @include m.button(false);
+        @include m.type(14px, 700, 1.25);
+        background: v.$surface;
+        min-height: v.$step-size;
+        padding: f.space(compact) f.space(snug);
+        width: fit-content;
+    }
+    @include m.respond(tablet) {
+        &__body {
+            padding: f.space(5);
+        }
+    }
+
+    // Touch devices keep the bookmark visible, including wide touch screens.
+    @include m.respond(desktop) {
+        @media (hover: hover) and (pointer: fine) {
+            &__bookmark {
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-4px);
+                transition:
+                    opacity v.$duration,
+                    transform v.$duration;
+            }
+
+            :where(&:hover, &:focus-within, &:has(.ck-save__toggle:checked)) &__bookmark {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+        }
+    }
+}
+.ck-more {
+    @include m.flex(center, center, 0);
+    margin-top: f.space(8);
+    &__button {
+        @include m.button(false);
+    }
+    &__button:where([hidden]) {
+        display: none;
+    }
+}

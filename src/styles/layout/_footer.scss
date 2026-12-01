@@ -1,0 +1,20 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-footer {
+  border-top: 1px solid f.tint(v.$text, 0.15);
+  &__inner {
+    @include m.container;
+    @include m.flex(space-between, center, 20px);
+    flex-wrap: wrap;
+    padding-block: f.space(7);
+  }
+  &__copyright {
+    @include m.type(14px);
+  }
+  &__link {
+    @include m.type(14px, 700);
+    text-decoration-color: v.$accent;
+    text-underline-offset: 5px;
+  }
+}

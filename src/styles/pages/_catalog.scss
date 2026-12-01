@@ -1,0 +1,22 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/functions' as f;
+@use '../abstracts/mixins' as m;
+.ck-catalog-intro {
+  max-width: v.$search-width;
+  &__title {
+    @include m.heading;
+    margin-bottom: f.space(4);
+  }
+  :where(&) .ck-search {
+    margin-top: f.space(6);
+  }
+}
+.ck-saved-intro {
+  &__title {
+    @include m.heading;
+    margin-bottom: f.space(4);
+  }
+  :where(&) p {
+    max-width: 52ch;
+  }
+}

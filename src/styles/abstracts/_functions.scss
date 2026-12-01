@@ -1,0 +1,22 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'variables' as v;
+@use 'sass:color';
+@function rem($pixels) {
+  @if $pixels == 0 {
+    @return 0;
+  }
+  @return math.div($pixels, 16px) * 1rem;
+}
+
+// Transparent versions of existing palette tokens for borders and hover states.
+@function tint($token, $opacity) {
+  @return color.change($token, $alpha: $opacity);
+}
+
+@function space($step) {
+  @if not map.has-key(v.$spacing, $step) {
+    @error 'Unknown spacing token: #{$step}';
+  }
+  @return rem(map.get(v.$spacing, $step));
+}

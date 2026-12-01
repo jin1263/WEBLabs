@@ -1,0 +1,6 @@
+{
+  "rules": {
+    "selector-max-specificity": "0,1,1",
+    "selector-max-compound-selectors": 3
+  }
+}
