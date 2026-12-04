@@ -1,135 +1,48 @@
-# Cookly — Лабораторна робота №3
+# Cookly
 
-Оформлення чотирьох сторінок Cookly за власним макетом ЛР1: Home, CookBook,
-Recipe і Saved. Збережено тему пошуку рецептів, контент, HTML-семантику та EJS-компоненти ЛР2.
+Recipe catalog and cookbook web application built with Vite, EJS, and SCSS.
 
-Спільні EJS-компоненти розташовані в `src/components/`, як у ЛР2.
-Збережено початкові назви `recipe-card.ejs`, `recipe-list.ejs` і
-`responsive-image.ejs`; вони містять актуальну розмітку ЛР3.
-Нові `head.ejs`, `save-button.ejs`, `menu-icon.ejs` та `load-more.ejs`
-розташовані в цій самій папці. Архітектура 7–1 стосується `src/styles/`.
+## Stack
 
-Англійські тексти зберігаються в `src/i18n/en.json` і передаються в EJS як `t`.
-У `src/data/recipes.json` залишаються структура, ключі та числові дані.
-Словник також містить підписи доступності й повідомлення See more;
-зміни в ньому автоматично оновлюють сторінки локального сервера.
+- **Bundler:** Vite
+- **Templating:** EJS
+- **Styles:** SCSS (7-1 architecture)
+- **JS:** Vanilla ES6+
+- **Mock API:** JSON Server (`api/`)
+- **Linters:** ESLint, Stylelint, HTML-validate, Prettier
 
-## Запуск
+## Structure
 
 ```text
+├── .github/workflows/   # GitHub Actions deploy
+├── api/                 # Mock DB & routes
+├── src/
+│   ├── assets/img/      # Responsive images (webp/jpg)
+│   ├── components/      # EJS partials
+│   ├── data/            # Static JSON data
+│   ├── i18n/            # Translations
+│   ├── js/              # API client, store, UI logic
+│   └── styles/          # SCSS modules
+├── *.html               # Entry pages
+├── start.cmd            # Windows dev launcher
+└── vite.config.mjs      # Vite config
+```
+
+## Setup & Run
+
+```bash
 npm install
-npm run dev
-npm run build
-npm run preview
+npm run dev      # Start dev server (or run start.cmd on Windows)
+npm run build    # Production build
 ```
 
-У PowerShell можна використовувати `npm.cmd`. Для локальної копії також працює `start.cmd`.
-Не відкривайте вихідний HTML через file://: EJS і SCSS обробляє Vite.
-`npm run build` запускає ESLint, Stylelint для SCSS, Vite, перевірку специфічності
-зібраного CSS та html-validate. Результат — у `dist/`.
-`npm run lint:styles` перевіряє SCSS окремо; `npm run format:styles` форматує партіали.
+## Linting
 
-## ЛР2 і ЛР3
-
-ЛР3 продовжує ЛР2 у локальному проєкті `lab2`.
-Зміни виконані локально; гілки, теги та публікація GitHub не змінювалися.
-Для перегляду поточної розмітки без оформлення: Chrome Web Developer → CSS → Disable All Styles.
-Повторний вибір повертає оформлення. Це показує HTML поточної ЛР3; попередня версія ЛР2 залишається в історії Git та локальній резервній копії.
-
-## Палітра
-
-Точні токени Figma: Surface `#121039`, Surface2 `#2A275A`, Text `#FFFFFF`,
-Accent `#B234FB` (змінна Color/Accent, підтверджена авторкою), Error `#D20000`.
-Прозорі межі та hover-стани утворені від цих токенів. Нові кольори не додано.
-
-## Типографіка Figma
-
-Istok Web підключено локально у Regular (400), Bold (700) та Italic (400).
-H1/H2 — Bold, H3/Body — Regular, Caption — Italic; line-height Auto, letter-spacing 0.
-Розміри desktop: H1 36, H2 32, H3 24, Body/Caption 20px.
-Mobile: H1 32, H2 24, H3 20, Body/Caption 16px.
-Кнопки карток (14px) і теги (12px) компактні за окремим побажанням.
-
-## SCSS 7-1
-
-```text
-src/styles/
-  abstracts/   змінні, rem(), tint(), міксини
-  base/        reset, типографіка, utilities, анімації, print
-  components/  пошук, картки, фільтри
-  layout/      контейнер, сітка, header, footer
-  pages/       home, catalog, recipe
-  themes/      точна тема Cookly
-  vendors/     локальні файли шрифту Istok Web (@fontsource)
-  main.scss    єдина точка входу, підключена в head.ejs
+```bash
+npm run lint     # Check code style
+npm run format   # Auto-format with Prettier
 ```
 
-SCSS використовує `@use`, `@forward`, BEM (`ck-block__element--modifier`), вкладені селектори,
-карти й цикл для utilities; `space()` читає відступи з карти токенів. Міксини: `respond`, `container`, `grid`, `flex`, `type`,
-`panel`, `button`. Власна сітка: `row($gutters)` і `col($span)` на 12 колонках;
-вона використовується в списках рецептів (6/6/3 колонки = 2/2/4 картки).
+## Note
 
-## Адаптив та доступність
-
-- Базова мобільна розкладка від 360px: дві картки в ряд, уточнення від 390px.
-- 768px — планшет, дві картки в ряд; 1280px — desktop, чотири картки.
-- Два розміри фото (320 і 960 px) у JPEG/WebP; `srcset`, `sizes`, lazy-loading, фіксовані пропорції.
-- Семантичні форми, підписи, skip-link, видимий фокус, великі області натискання.
-- Меню Home / CookBook / Saved; сторінка Recipe доступна з карток.
-- Utilities: `u-mt-*`, `u-mb-*`, `u-p-*`, `u-gap-*`, класи видимості.
-- Анімації appear/fade/slide, hover transitions, підтримка reduced-motion.
-- Print-стилі для друку рецепта без навігації, фільтрів і відгуків.
-
-SCSS перевіряється через `stylelint-config-standard-scss` і `stylelint-order`.
-Специфічність перевіряється на зібраному CSS, де Sass уже розгорнув `&__element`:
-максимум `0,1,1` (один клас та за потреби елемент/псевдоелемент). `:where()`
-дозволяє уточнювати контекст і стани без збільшення ваги селекторів.
-
-## Межі лабораторної
-
-CookBook показує 16 демонстраційних карток одразу; See more recipes додає наступні 4 у той самий список.
-Кнопка Save recipe додана до карток і сторінки рецепта. У ЛР3 вона демонструє
-оформлення; збереження даних і синхронізація зі сторінкою Saved належать до ЛР4.
-На картках це невелика біла контурна іконка закладки у правому верхньому куті з підписом для скрінридера.
-На desktop з мишею вона з'являється при hover або фокусі всередині картки;
-на телефоні, планшеті та сенсорних екранах залишається видимою.
-
-Дані поки статичні. Пошук і фільтри мають HTML-форми, але обробка запитів,
-збереження рецептів та API додаються в ЛР4. Чекбокси й reset працюють нативно без JS. See more recipes використовує окремий ES-модуль LoadMore. Кнопки View recipe відкривають спільний демонстраційний рецепт через нативну HTML-форму без JS.
-
-Локальна версія готова до перегляду; публікація ЛР3 ще не виконувалась.
-Для здачі потрібен preview на GitHub Pages: публікується `dist/`, а в репозиторії
-залишаються вихідні SCSS та решта коду.
-
-Макет: https://www.figma.com/design/IBad83l67d3r8jDgHta87R/lab1
-Фото: `src/assets/img/CREDITS.md`.
-
-Картки при hover/focus припіднімаються та підсвічуються; фото не масштабується.
-Закладка — невеликий білий контур без плашки. Після вибору іконка має суцільну
-білу заливку й залишається видимою навіть без наведення. Розмір іконки не змінюється.
-Це нативний checkbox і CSS :checked/:has(), без JavaScript: стан перемикається
-мишею або Space. Запам'ятовування вибору після перезавантаження, синхронізація
-однакових рецептів і формування Saved реалізуються в ЛР4.
-
-
-## Бургер-меню й фільтри
-
-На ширині до 768px навігація розкривається бургером. Від 768px посилання
-видимі постійно. Логотип використовує H1, навігація H2 з Figma; активне
-посилання має колір Accent, решта Text на фоні Surface2.
-На телефоні й планшеті (до 1280px) фільтри розкриваються кнопкою Filters.
-На desktop панель показується постійно. Використано нативні checkbox-перемикачі
-та CSS: клавіша Space відкриває/закриває панель, фокус видимий,
-приховані посилання та поля не потрапляють у Tab-порядок. JavaScript не потрібний.
-
-## Послідовне додавання рецептів
-
-See more recipes — звичайна кнопка, яка додає по 4 картки в основний список,
-зберігаючи вже показані картки й позначені закладки. Коли додаткові картки
-закінчуються, кнопка зникає. На цей момент демодані містять одну додаткову
-порцію: CookBook 16 → 20, Saved 12 → 16.
-
-Клас `src/js/components/LoadMore.js` бере підготовлені картки з HTML template;
-вони додаються до DOM лише після натискання. Шторки details немає, вже
-завантажені картки не згортаються. Є повідомлення для скрінридера, підтримка
-клавіатури та reduced-motion. Мережеве API залишається частиною ЛР4.
+No chefs were harmed in the making of this repo. Side effects may include late-night pasta cravings.
