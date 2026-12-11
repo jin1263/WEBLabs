@@ -1,159 +1,106 @@
 import { http } from '../api/http.js';
 import { endpoints } from '../api/endpoints.js';
-import { requestCache, RequestCache } from '../api/cache.js';
-
-const SEARCHABLE_FIELDS = [
-    'title',
-    'category',
-    'description',
-    'tags',
-    'ingredients',
-    'steps',
-    'tips',
-];
-
-function fieldMatches(value, query) {
-    if (Array.isArray(value)) {
-        return value.some((entry) => fieldMatches(entry, query));
-    }
-    if (typeof value === 'string') {
-        return value.toLowerCase().includes(query);
-    }
-    return false;
-}
-
-function matchesRecipeWithoutGallery(recipe, query) {
-    return SEARCHABLE_FIELDS.some((field) => fieldMatches(recipe[field], query));
-}
 
 export class ItemService {
-    constructor(client = http, resource = endpoints.recipes, cache = requestCache) {
+    constructor(client = http, resource = endpoints.recipes) {
         this.client = client;
         this.resource = resource;
-        this.cache = cache;
+        this.cache = new Map();
     }
 
-    async getList({
-        q = '',
-        tags = [],
-        saved = null,
-        sort = 'publishedAt',
-        order = 'desc',
-        page = 1,
-        limit = 8,
-    } = {}) {
-        const normalizedQuery = q.trim().toLowerCase();
-        const cacheParams = new URLSearchParams();
-        cacheParams.set('_page', String(page));
-        cacheParams.set('_limit', String(limit));
-        cacheParams.set('_sort', sort);
-        cacheParams.set('_order', order);
-
-        if (normalizedQuery) cacheParams.set('q', normalizedQuery);
-        if (saved !== null) cacheParams.set('saved', String(saved));
-        tags.forEach((tag) => {
-            if (tag) cacheParams.append('tags_like', tag);
-        });
-
-        const cacheKey = `${this.resource}?${cacheParams.toString()}`;
-        const cached = this.cache?.get(cacheKey);
-        if (cached) return cached;
-
-        const requestParams = new URLSearchParams();
-        requestParams.set('_sort', sort);
-        requestParams.set('_order', order);
-        if (saved !== null) requestParams.set('saved', String(saved));
-        tags.forEach((tag) => {
-            if (tag) requestParams.append('tags_like', tag);
-        });
-
-        if (!normalizedQuery) {
-            requestParams.set('_page', String(page));
-            requestParams.set('_limit', String(limit));
-
-            const response = await this.client.get(this.resource, { params: requestParams });
-            const total = Number(response.headers['x-total-count'] ?? 0);
-            const result = {
-                items: response.data,
-                total,
-                page,
-                limit,
-            };
-
-            this.cache?.set(cacheKey, result);
-            return result;
+    static applyReviewRatings(recipes, reviews) {
+        const grouped = new Map();
+        for (const rev of reviews) {
+            const key = String(rev.recipeId);
+            const list = grouped.get(key) ?? [];
+            list.push(Number(rev.rating) || 0);
+            grouped.set(key, list);
         }
 
-        requestParams.set('q', normalizedQuery);
-        const response = await this.client.get(this.resource, { params: requestParams });
+        return recipes.map((recipe) => {
+            const ratings = grouped.get(String(recipe.id));
+            if (!ratings || ratings.length === 0) {
+                return { ...recipe, rating: 0, reviewsCount: 0 };
+            }
+            const avg = ratings.reduce((sum, val) => sum + val, 0) / ratings.length;
+            return {
+                ...recipe,
+                rating: Number(avg.toFixed(1)),
+                reviewsCount: ratings.length,
+            };
+        });
+    }
 
-        const filtered = (response.data ?? []).filter((recipe) =>
-            matchesRecipeWithoutGallery(recipe, normalizedQuery),
+    async getList({ q = '', tags = [], sort = 'publishedAt', order = 'desc', page = 1, limit = 6, saved } = {}) {
+        const params = new URLSearchParams();
+        if (q.trim()) params.set('q', q.trim());
+        tags.forEach((tag) => params.append('tags_like', tag));
+        if (saved !== undefined) params.set('saved', String(Boolean(saved)));
+        if (sort) {
+            params.set('_sort', sort);
+            params.set('_order', order);
+        }
+        params.set('_page', String(page));
+        params.set('_limit', String(limit));
+
+        const cacheKey = `${this.resource}?${params.toString()}`;
+        if (this.cache.has(cacheKey)) {
+            return this.cache.get(cacheKey);
+        }
+
+        const [{ data, headers }, { data: allReviews }] = await Promise.all([
+            this.client.get(this.resource, { params }),
+            this.client.get(endpoints.reviews),
+        ]);
+
+        const items = ItemService.applyReviewRatings(
+            Array.isArray(data) ? data : [],
+            Array.isArray(allReviews) ? allReviews : [],
         );
 
-        const titleMatches = [];
-        const secondaryMatches = [];
-        filtered.forEach((recipe) => {
-            if (fieldMatches(recipe.title, normalizedQuery)) {
-                titleMatches.push(recipe);
-            } else {
-                secondaryMatches.push(recipe);
-            }
-        });
+        const totalHeader = headers?.['x-total-count'];
+        const total = totalHeader !== undefined ? Number(totalHeader) : items.length;
+        const result = { items, total, page, limit };
 
-        const ranked = [...titleMatches, ...secondaryMatches];
-        const start = (page - 1) * limit;
-        const result = {
-            items: ranked.slice(start, start + limit),
-            total: ranked.length,
-            page,
-            limit,
-        };
-
-        this.cache?.set(cacheKey, result);
+        this.cache.set(cacheKey, result);
         return result;
     }
 
     async getById(id) {
-        const url = `${this.resource}/${id}`;
-        const cacheKey = RequestCache.key(`${url}:full`);
-        const cached = this.cache?.get(cacheKey);
-        if (cached) return cached;
+        const cacheKey = `${this.resource}/${id}`;
+        if (this.cache.has(cacheKey)) {
+            return this.cache.get(cacheKey);
+        }
 
-        const [recipeRes, reviewsRes, tagsRes] = await Promise.all([
-            this.client.get(url),
-            this.client.get(endpoints.reviews, { params: { recipeId: id } }).catch(() => ({ data: [] })),
-            this.client.get(endpoints.tags).catch(() => ({ data: [] })),
+        const [{ data: recipe }, { data: reviews }] = await Promise.all([
+            this.client.get(`${this.resource}/${id}`),
+            this.client.get(endpoints.reviews, { params: { recipeId: id } }),
         ]);
 
-        const tagMap = Object.fromEntries(
-            (tagsRes.data ?? []).map((item) =>
-                typeof item === 'string' ? [item, item] : [item.id ?? item.slug ?? item.key, item.label ?? item.name],
-            ),
-        );
+        const normalizedReviews = Array.isArray(reviews) ? reviews : [];
+        const [enrichedRecipe] = ItemService.applyReviewRatings([recipe], normalizedReviews);
+        const fullRecipe = { ...enrichedRecipe, reviews: normalizedReviews };
 
-        const fullRecipe = {
-            ...recipeRes.data,
-            reviews: reviewsRes.data ?? [],
-            tagMap,
-        };
-
-        this.cache?.set(cacheKey, fullRecipe);
+        this.cache.set(cacheKey, fullRecipe);
         return fullRecipe;
     }
 
-    async create(payload, targetResource = endpoints.submissions) {
-        const { data } = await this.client.post(targetResource, payload);
-        this.cache?.clear();
+    async create(payload) {
+        const now = new Date().toISOString().slice(0, 10);
+        const body = {
+            ...payload,
+            likes: 0,
+            saved: false,
+            publishedAt: now,
+        };
+        const { data } = await this.client.post(endpoints.submissions, body);
+        this.cache.clear();
         return data;
     }
 
     async toggleSaved(id, { saved, likes }) {
-        const { data } = await this.client.patch(`${this.resource}/${id}`, {
-            saved,
-            likes,
-        });
-        this.cache?.clear();
+        const { data } = await this.client.patch(`${this.resource}/${id}`, { saved, likes });
+        this.cache.clear();
         return data;
     }
 }

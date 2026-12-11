@@ -6,6 +6,52 @@ import { Paginator } from './components/Paginator.js';
 import { HashRouter } from './router/HashRouter.js';
 import { readState, writeState } from './utils/queryState.js';
 
+const RECENTLY_VIEWED_KEY = 'cookly:recently-viewed:v1';
+const MAX_RECENT_ITEMS = 4;
+
+function readRecentlyViewedIds() {
+    try {
+        const raw = window.localStorage.getItem(RECENTLY_VIEWED_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function recordRecentlyViewed(id) {
+    const normalizedId = Number(id);
+    const entryId = Number.isNaN(normalizedId) ? String(id) : normalizedId;
+
+    try {
+        const current = readRecentlyViewedIds().filter(
+            (itemId) => String(itemId) !== String(entryId),
+        );
+        const next = [entryId, ...current].slice(0, MAX_RECENT_ITEMS);
+        window.localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(next));
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+async function loadRecentlyViewedRecipes(limit = MAX_RECENT_ITEMS) {
+    const ids = readRecentlyViewedIds().slice(0, limit);
+    if (ids.length === 0) {
+        const { items } = await itemService.getList({
+            sort: 'publishedAt',
+            order: 'desc',
+            page: 1,
+            limit,
+        });
+        return items;
+    }
+
+    const results = await Promise.all(
+        ids.map((id) => itemService.getById(id).catch(() => null)),
+    );
+    return results.filter(Boolean);
+}
+
 function showToast(message) {
     const toast = document.querySelector('[data-toast-status]');
     if (toast) {
@@ -107,6 +153,7 @@ function createDetailsController({ listSection, detailsSection, backHref = '#/li
         detailsView.renderLoading();
         try {
             const recipe = await itemService.getById(id);
+            recordRecentlyViewed(recipe.id ?? id);
             detailsView.render(recipe);
         } catch (error) {
             if (error.message.includes('404')) {
@@ -273,12 +320,12 @@ function initHomePage() {
         recentView.renderLoading(4);
 
         try {
-            const [popularRes, recentRes] = await Promise.all([
+            const [popularRes, recentItems] = await Promise.all([
                 itemService.getList({ sort: 'likes', order: 'desc', page: 1, limit: 4 }),
-                itemService.getList({ sort: 'publishedAt', order: 'desc', page: 1, limit: 4 }),
+                loadRecentlyViewedRecipes(4),
             ]);
             popularView.render(popularRes.items);
-            recentView.render(recentRes.items);
+            recentView.render(recentItems);
         } catch (error) {
             popularView.renderError(error.message);
             recentView.renderError(error.message);
@@ -366,6 +413,7 @@ function initRecipePage() {
         detailsView.renderLoading();
         try {
             const recipe = await itemService.getById(id);
+            recordRecentlyViewed(recipe.id ?? id);
             detailsView.render(recipe);
         } catch (error) {
             if (error.message.includes('404')) {

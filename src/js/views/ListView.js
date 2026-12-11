@@ -31,6 +31,7 @@ cardTemplate.innerHTML = `
             <path d="M12 7v5l3 2"></path>
           </svg>
           <time></time>
+          <span class="ck-card__rating"></span>
         </p>
         <ul class="ck-card__tags"></ul>
         <div class="ck-card__actions">
@@ -127,6 +128,19 @@ export class ListView {
         const timeEl = clone.querySelector('time');
         timeEl.setAttribute('datetime', `PT${item.time}M`);
         timeEl.textContent = `${item.time} min · ${item.category}`;
+
+        const ratingEl = clone.querySelector('.ck-card__rating');
+        if (ratingEl) {
+            const reviewsCount = Number(item.reviewsCount ?? 0);
+            const ratingValue = Number(item.rating ?? 0);
+            if (reviewsCount > 0 && ratingValue > 0) {
+                ratingEl.hidden = false;
+                ratingEl.textContent = `· ★ ${ratingValue.toFixed(1)}`;
+            } else {
+                ratingEl.hidden = true;
+                ratingEl.textContent = '';
+            }
+        }
 
         const tagsList = clone.querySelector('.ck-card__tags');
         (item.tags ?? []).forEach((tag) => {

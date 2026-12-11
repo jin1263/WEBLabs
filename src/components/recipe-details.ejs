@@ -17,6 +17,7 @@
       <dt data-i18n="recipe.totalTime"><%= t.recipe.totalTime %></dt><dd><time datetime="PT35M" itemprop="totalTime" data-fact="totalTime"><%= recipe.time ? recipe.time + ' min' : '' %></time></dd>
       <dt data-i18n="recipe.servings"><%= t.recipe.servings %></dt><dd itemprop="recipeYield" data-fact="servings"><%= recipe.servings || '' %></dd>
       <dt data-i18n="recipe.difficulty"><%= t.recipe.difficulty %></dt><dd data-fact="difficulty"><%= recipe.difficulty || '' %></dd>
+      <dt>Rating</dt><dd data-fact="rating"><%= recipe.rating ? `★ ${recipe.rating}` : 'No ratings yet' %></dd>
     </dl>
   </header>
   <section class="ck-recipe__ingredients" aria-labelledby="ingredients-title">

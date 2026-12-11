@@ -33,6 +33,39 @@ export class DetailsView {
         this.contentBox = root.querySelector('[data-details-content]');
     }
 
+    bindReviewForm() {
+        const form = this.root.querySelector('[data-review-form]');
+        const statusEl = this.root.querySelector('[data-review-status]');
+        if (!form || !this.onSubmitReview) return;
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const author = String(formData.get('author') || '').trim();
+            const rating = Number(formData.get('rating') || 5);
+            const text = String(formData.get('text') || '').trim();
+
+            if (author.length < 2 || text.length < 5) {
+                if (statusEl) statusEl.textContent = 'Please enter your name (min 2 chars) and comment (min 5 chars).';
+                return;
+            }
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+            if (statusEl) statusEl.textContent = 'Posting review...';
+
+            try {
+                await this.onSubmitReview({ author, rating, text });
+                form.reset();
+                if (statusEl) statusEl.textContent = 'Review added and recipe rating updated.';
+            } catch (error) {
+                if (statusEl) statusEl.textContent = error.message || 'Failed to post review.';
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
     renderLoading() {
         this.root.setAttribute('aria-busy', 'true');
         if (this.contentBox) this.contentBox.hidden = true;
@@ -166,6 +199,24 @@ export class DetailsView {
         const diffEl = this.root.querySelector('[data-fact="difficulty"]');
         if (diffEl) diffEl.textContent = recipe.difficulty || 'Easy';
 
+        const ratingDd = this.root.querySelector('[data-fact="rating"]');
+        const ratingDt = ratingDd?.previousElementSibling?.tagName === 'DT'
+            ? ratingDd.previousElementSibling
+            : null;
+
+        if (ratingDd) {
+            const reviews = Array.isArray(recipe.reviews) ? recipe.reviews : [];
+            const ratingValue = Number(recipe.rating ?? 0);
+            if (reviews.length > 0 && ratingValue > 0) {
+                if (ratingDt) ratingDt.hidden = false;
+                ratingDd.hidden = false;
+                ratingDd.textContent = `★ ${ratingValue.toFixed(1)} (${reviews.length})`;
+            } else {
+                if (ratingDt) ratingDt.hidden = true;
+                ratingDd.hidden = true;
+                ratingDd.textContent = '';
+            }
+        }
         // Ingredients
         const ingList = this.root.querySelector('.ck-recipe__ingredient-list');
         if (ingList) {
