@@ -1,95 +1,14 @@
 <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <%- include('src/components/head.ejs') %>
-        </head>
-        <body class="ck-page ck-page--recipe">
-          <%- include('src/components/header.ejs') %>
-          <main class="ck-main" id="main-content" tabindex="-1">
-
-<p class="ck-breadcrumb"><a href="./cookbook.html" data-i18n="recipe.backToCookbook"><%= t.recipe.backToCookbook %></a></p>
-<article class="ck-recipe" aria-labelledby="recipe-title" itemscope itemtype="https://schema.org/Recipe">
-  <header class="ck-recipe__header">
-    <figure class="ck-recipe__photo" itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
-      <link itemprop="contentUrl" href="./src/assets/img/pasta-960.jpg">
-      <%- include('src/components/responsive-image.ejs', { image: recipe.image, alt: t.recipes[recipe.slug].imageAlt, altKey: 'recipes.' + recipe.slug + '.imageAlt', sizes: '(max-width: 767px) 90vw, 640px', width: 640, height: 426, eager: true }) %>
-      <figcaption data-i18n="recipe.photoCaption"><%= t.recipe.photoCaption %></figcaption>
-    </figure>
-    <h1 class="ck-recipe__title" id="recipe-title" itemprop="name" data-i18n="recipes.creamy-chicken-pasta.title"><%= t.recipes[recipe.slug].title %></h1>
-    <p class="ck-recipe__description" itemprop="description" data-i18n="recipe.description"><%= t.recipe.description %></p>
-    <%- include('src/components/save-button.ejs', { titleId: 'recipe-title', extraClass: 'u-mt-6' }) %>
-    <dl class="ck-recipe__facts">
-      <dt data-i18n="recipe.prepTime"><%= t.recipe.prepTime %></dt><dd><time datetime="PT10M" itemprop="prepTime" data-i18n="recipe.prepDuration"><%= t.recipe.prepDuration %></time></dd>
-      <dt data-i18n="recipe.cookTime"><%= t.recipe.cookTime %></dt><dd><time datetime="PT25M" itemprop="cookTime" data-i18n="recipe.cookDuration"><%= t.recipe.cookDuration %></time></dd>
-      <dt data-i18n="recipe.totalTime"><%= t.recipe.totalTime %></dt><dd><time datetime="PT35M" itemprop="totalTime" data-i18n="recipe.totalDuration"><%= t.recipe.totalDuration %></time></dd>
-      <dt data-i18n="recipe.servings"><%= t.recipe.servings %></dt><dd itemprop="recipeYield"><%= recipe.servings %></dd>
-      <dt data-i18n="recipe.difficulty"><%= t.recipe.difficulty %></dt><dd data-i18n="recipe.easy"><%= t.recipe.easy %></dd>
-    </dl>
-  </header>
-  <section class="ck-recipe__ingredients" aria-labelledby="ingredients-title">
-    <h2 id="ingredients-title" data-i18n="recipe.ingredientsTitle"><%= t.recipe.ingredientsTitle %></h2>
-    <ul class="ck-recipe__ingredient-list">
-      <% recipe.ingredients.forEach((ingredient) => { %>
-      <li class="ck-recipe__ingredient" itemprop="recipeIngredient" data-i18n="recipe.ingredients.<%= ingredient %>.text"><%= t.recipe.ingredients[ingredient].text %></li>
-      <% }); %>
-    </ul>
-  </section>
-  <section class="ck-recipe__instructions" aria-labelledby="instructions-title">
-    <h2 id="instructions-title" data-i18n="recipe.instructions"><%= t.recipe.instructions %></h2>
-    <ol class="ck-recipe__steps">
-      <% recipe.steps.forEach((step) => { %>
-      <li class="ck-recipe__step" itemprop="recipeInstructions" itemscope itemtype="https://schema.org/HowToStep">
-        <h3 itemprop="name" data-i18n="recipe.steps.<%= step %>.title"><%= t.recipe.steps[step].title %></h3>
-        <p itemprop="text" data-i18n="recipe.steps.<%= step %>.text"><%= t.recipe.steps[step].text %></p>
-      </li>
-      <% }); %>
-    </ol>
-  </section>
-  <aside class="ck-recipe__tips" aria-labelledby="tips-title">
-    <h2 id="tips-title" data-i18n="recipe.tips"><%= t.recipe.tips %></h2>
-    <p data-i18n="recipe.tipsText"><%= t.recipe.tipsText %></p>
-  </aside>
-</article>
-<aside class="ck-recipe-sidebar" aria-label="<%= t.recipe.moreAbout %>" data-i18n-aria-label="recipe.moreAbout">
-  <section class="ck-tags" aria-labelledby="tags-title">
-    <h2 id="tags-title" data-i18n="recipe.tags"><%= t.recipe.tags %></h2>
-    <ul class="ck-tags__list">
-      <% for (const tag of recipe.tags) { %>
-      <li class="ck-tags__item"><a href="./cookbook.html" data-i18n="tags.<%= tag %>"><%= t.tags[tag] %></a></li>
-      <% } %>
-    </ul>
-  </section>
-  <section class="ck-gallery" aria-labelledby="gallery-title">
-    <h2 id="gallery-title" data-i18n="recipe.gallery"><%= t.recipe.gallery %></h2>
-    <figure class="ck-gallery__item">
-      <%- include('src/components/responsive-image.ejs', { image: 'pasta', alt: t.recipes[recipe.slug].imageAlt, altKey: 'recipes.' + recipe.slug + '.imageAlt', sizes: '(max-width: 767px) 90vw, 320px', width: 320, height: 214, eager: false }) %>
-      <figcaption data-i18n="recipe.galleryPasta"><%= t.recipe.galleryPasta %></figcaption>
-    </figure>
-    <figure class="ck-gallery__item">
-      <%- include('src/components/responsive-image.ejs', { image: 'salad', alt: t.recipes[recipes[1].slug].imageAlt, altKey: 'recipes.garden-salad.imageAlt', sizes: '(max-width: 767px) 90vw, 320px', width: 320, height: 214, eager: false }) %>
-      <figcaption data-i18n="recipe.gallerySalad"><%= t.recipe.gallerySalad %></figcaption>
-    </figure>
-  </section>
-</aside>
-<section class="ck-reviews" aria-labelledby="reviews-title">
-  <h2 id="reviews-title" data-i18n="recipe.reviews"><%= t.recipe.reviews %></h2>
-  <ul class="ck-reviews__list">
-    <% reviews.forEach((review, index) => { %>
-    <li class="ck-reviews__item">
-      <article class="ck-review" aria-labelledby="review-<%= index %>-title">
-        <header class="ck-review__header">
-          <h3 class="ck-review__author" id="review-<%= index %>-title"><%= t.reviews.items[review.key].name %></h3>
-          <p class="ck-review__rating" data-i18n="reviews.ratingTemplate"><%= t.reviews.ratingTemplate.replace('{rating}', review.rating) %></p>
-          <time class="ck-review__date" datetime="<%= review.date %>" data-i18n="reviews.items.<%= review.key %>.date"><%= t.reviews.items[review.key].date %></time>
-        </header>
-        <p class="ck-review__text" data-i18n="reviews.items.<%= review.key %>.text"><%= t.reviews.items[review.key].text %></p>
-      </article>
-    </li>
-    <% }); %>
-  </ul>
-</section>
-
-          </main>
-          <%- include('src/components/footer.ejs') %>
-        </body>
-        </html>
+<html lang="en">
+<head>
+    <%- include('src/components/head.ejs') %>
+</head>
+<body class="ck-page ck-page--recipe">
+    <%- include('src/components/header.ejs') %>
+    <main class="ck-main" id="main-content" tabindex="-1">
+        <p class="ck-toast" data-toast-status role="status" aria-live="polite"></p>
+        <%- include('src/components/recipe-details.ejs') %>
+    </main>
+    <%- include('src/components/footer.ejs') %>
+</body>
+</html>

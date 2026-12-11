@@ -2,6 +2,10 @@
 @use '../abstracts/functions' as f;
 @use '../abstracts/mixins' as m;
 
+:where(.ck-save) {
+    position: relative;
+}
+
 .ck-save {
     @include m.button(false);
     @include m.type(14px, 700, 1.25);
@@ -61,5 +65,4 @@
     :where(&--bookmark) &__label {
         display: none;
     }
-
 }

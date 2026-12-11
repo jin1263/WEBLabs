@@ -1,6 +1,15 @@
 <footer class="ck-footer">
-  <div class="ck-footer__inner">
-  <p class="ck-footer__copyright" data-i18n="footer.copyright"><%= t.footer.copyright %></p>
-  <a class="ck-footer__link" href="./cookbook.html" data-i18n="footer.browse"><%= t.footer.browse %></a>
-  </div>
+    <div class="ck-footer__inner">
+        <p class="ck-footer__copyright" data-i18n="footer.copyright">
+            <%= t.footer.copyright %>
+        </p>
+        <nav class="ck-footer__nav" aria-label="Footer navigation">
+            <a class="ck-footer__link" href="./cookbook.html" data-i18n="footer.browse">
+                <%= t.footer.browse %>
+            </a>
+            <a class="ck-footer__link" href="./suggest.html" data-i18n="footer.suggest">
+                <%= (t.footer && t.footer.suggest) || 'Suggest a recipe' %>
+            </a>
+        </nav>
+    </div>
 </footer>

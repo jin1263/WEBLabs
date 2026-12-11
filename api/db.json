@@ -4,123 +4,634 @@
       "id": 1,
       "slug": "creamy-chicken-pasta",
       "title": "Creamy Chicken Pasta",
+      "category": "Main dishes",
       "image": "pasta",
-      "alt": "Pasta with mushrooms and green leaves on a white plate",
+      "caption": "Creamy chicken pasta served with fresh herbs and parmesan.",
+      "description": "Tender chicken breast tossed with penne in a velvety garlic-parmesan cream sauce.",
+      "prepTime": 10,
+      "cookTime": 25,
+      "time": 35,
+      "servings": 4,
+      "difficulty": "Easy",
+      "calories": 540,
+      "rating": 4.8,
+      "likes": 41,
+      "saved": false,
+      "publishedAt": "2026-10-01",
       "tags": [
-        "Main dishes",
-        "Quick recipes"
+        "quick",
+        "high-protein"
       ],
-      "time": 35
+      "ingredients": [
+        "300 g penne pasta",
+        "250 g chicken breast, sliced",
+        "200 ml heavy cream",
+        "40 g grated parmesan",
+        "2 cloves garlic, minced"
+      ],
+      "steps": [
+        "Boil penne in salted water until al dente and reserve half a cup of pasta water.",
+        "Sear seasoned chicken strips in olive oil until golden, then add minced garlic.",
+        "Pour in cream and parmesan, simmer gently, and toss with the pasta."
+      ],
+      "tips": "Use freshly grated parmesan so the sauce emulsifies smoothly without clumping.",
+      "gallery": [
+        {
+          "image": "pasta",
+          "caption": "Plated creamy chicken pasta with parmesan"
+        },
+        {
+          "image": "pasta",
+          "caption": "Close-up of penne in garlic cream sauce"
+        }
+      ]
     },
     {
       "id": 2,
-      "slug": "garden-salad",
-      "title": "Garden Salad",
+      "slug": "garden-herb-salad",
+      "title": "Garden Herb & Avocado Salad",
+      "category": "Salads",
       "image": "salad",
-      "alt": "A bowl of colorful vegetables and leafy greens",
+      "caption": "Crisp seasonal greens with ripe avocado and lemon vinaigrette.",
+      "description": "Fresh cucumber, cherry tomatoes, avocado, and mixed greens dressed with cold-pressed olive oil and lemon.",
+      "prepTime": 12,
+      "cookTime": 0,
+      "time": 12,
+      "servings": 2,
+      "difficulty": "Easy",
+      "calories": 260,
+      "rating": 4.7,
+      "likes": 34,
+      "saved": false,
+      "publishedAt": "2026-10-04",
       "tags": [
-        "Salads",
-        "Vegetarian"
+        "quick",
+        "vegetarian",
+        "gluten-free"
       ],
-      "time": 15
+      "ingredients": [
+        "120 g mixed salad greens",
+        "1 ripe avocado, sliced",
+        "150 g cherry tomatoes, halved",
+        "1 cucumber, thinly sliced",
+        "2 tbsp olive oil and 1 tbsp lemon juice"
+      ],
+      "steps": [
+        "Wash and dry the salad greens thoroughly.",
+        "Slice avocado, cucumber, and cherry tomatoes into bite-sized pieces.",
+        "Whisk olive oil with lemon juice, toss gently, and serve immediately."
+      ],
+      "tips": "Dress the salad right before serving so the leaves stay crisp.",
+      "gallery": [
+        {
+          "image": "salad",
+          "caption": "Fresh garden salad bowl with avocado"
+        },
+        {
+          "image": "salad",
+          "caption": "Crisp greens, cherry tomatoes, and lemon dressing"
+        }
+      ]
     },
     {
-      "id": 3,
-      "slug": "vegetable-bowl",
-      "title": "Vegetable Bowl",
-      "image": "bowl",
-      "alt": "A salad bowl with avocado, spinach, and pomegranate seeds",
+      "id": 10,
+      "slug": "classic-ukrainian-borshch",
+      "title": "Classic Ukrainian Beetroot Borshch",
+      "category": "Soups",
+      "image": "borshch",
+      "caption": "Ruby-red Ukrainian borshch in an earthenware bowl with sour cream and fresh parsley.",
+      "description": "Traditional slow-simmered beetroot, beef, cabbage, and potato soup served with sour cream, garlic, and dark rye bread.",
+      "prepTime": 25,
+      "cookTime": 65,
+      "time": 90,
+      "servings": 6,
+      "difficulty": "Medium",
+      "calories": 340,
+      "rating": 4.9,
+      "likes": 84,
+      "saved": true,
+      "publishedAt": "2026-11-02",
       "tags": [
-        "Main dishes",
-        "Healthy"
+        "soups",
+        "healthy",
+        "high-protein",
+        "budget-meals",
+        "one-pot-meals"
       ],
-      "time": 25
+      "ingredients": [
+        "400 g beef chuck or brisket",
+        "2 medium beetroots, julienned",
+        "300 g white cabbage, shredded",
+        "3 medium potatoes, diced",
+        "1 carrot, 1 onion, and 2 tbsp tomato paste",
+        "2 cloves garlic, fresh parsley, and sour cream to serve"
+      ],
+      "steps": [
+        "Simmer beef in 2.5 liters of water for 45 minutes, skimming foam, then remove and dice the meat.",
+        "Add diced potatoes to the broth and cook for 10 minutes.",
+        "Sauté grated carrot, onion, julienned beetroot, and tomato paste in a skillet until tender.",
+        "Add shredded cabbage and sautéed vegetables to the pot, simmer 12 minutes, stir in crushed garlic, and serve with sour cream and parsley."
+      ],
+      "tips": "Add a teaspoon of apple cider vinegar or lemon juice when sautéing the beets to lock in the vibrant ruby color.",
+      "gallery": [
+        {
+          "image": "borshch",
+          "caption": "Steaming bowl of borshch with sour cream"
+        },
+        {
+          "image": "borshch",
+          "caption": "Ruby-red beetroot broth with fresh parsley"
+        }
+      ]
     },
     {
-      "id": 4,
-      "slug": "couscous-vegetable-bowl",
-      "title": "Couscous Vegetable Bowl",
-      "image": "soup",
-      "alt": "Couscous served with green beans and roasted vegetables",
+      "id": 11,
+      "slug": "ukrainian-cherry-varenyky",
+      "title": "Ukrainian Cherry Varenyky",
+      "category": "Desserts",
+      "image": "varenyky",
+      "caption": "Tender boiled dumplings filled with juicy sour cherries, served with sour cream and mint.",
+      "description": "Soft hand-rolled dough pockets stuffed with sweet-tart pitted cherries, served warm with cold sour cream.",
+      "prepTime": 35,
+      "cookTime": 10,
+      "time": 45,
+      "servings": 4,
+      "difficulty": "Medium",
+      "calories": 390,
+      "rating": 4.9,
+      "likes": 79,
+      "saved": true,
+      "publishedAt": "2026-11-05",
       "tags": [
-        "Main dishes",
-        "Easy recipes"
+        "main-dishes",
+        "desserts",
+        "vegetarian",
+        "budget-meals"
       ],
-      "time": 30
+      "ingredients": [
+        "320 g all-purpose flour",
+        "150 ml warm water and 1 egg",
+        "400 g pitted sour cherries",
+        "3 tbsp sugar and 1 tbsp cornstarch",
+        "Sour cream and fresh mint leaves for serving"
+      ],
+      "steps": [
+        "Knead flour, warm water, egg, and a pinch of salt into a smooth elastic dough; rest covered for 20 minutes.",
+        "Toss pitted cherries with sugar and cornstarch so the juice thickens during cooking.",
+        "Roll dough to 2 mm thickness, cut circles, place 3–4 cherries inside each, and pinch edges tightly.",
+        "Boil in gently simmering salted water for 3–4 minutes after they float, then serve with sour cream."
+      ],
+      "tips": "Tossing the cherries with a little cornstarch keeps the sweet ruby juice inside the dumplings instead of leaking out.",
+      "gallery": [
+        {
+          "image": "varenyky",
+          "caption": "Freshly boiled cherry varenyky with sour cream"
+        },
+        {
+          "image": "varenyky",
+          "caption": "Hand-pinched cherry dumplings garnished with mint"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "crispy-ukrainian-deruny",
+      "title": "Golden Crispy Deruny (Potato Pancakes)",
+      "category": "Main dishes",
+      "image": "deruny",
+      "caption": "Pan-fried grated potato pancakes served in a cast-iron skillet with creamy mushroom sauce.",
+      "description": "Classic Ukrainian grated potato and onion fritters pan-fried until crisp outside and tender inside.",
+      "prepTime": 15,
+      "cookTime": 15,
+      "time": 30,
+      "servings": 3,
+      "difficulty": "Easy",
+      "calories": 380,
+      "rating": 4.9,
+      "likes": 75,
+      "saved": true,
+      "publishedAt": "2026-11-08",
+      "tags": [
+        "main-dishes",
+        "vegetarian",
+        "quick-recipes",
+        "budget-meals",
+        "easy-recipes"
+      ],
+      "ingredients": [
+        "650 g starchy potatoes, peeled",
+        "1 medium yellow onion",
+        "1 large egg",
+        "2 tbsp all-purpose flour",
+        "Salt, black pepper, sunflower oil, and sour cream"
+      ],
+      "steps": [
+        "Finely grate potatoes and onion, then squeeze out excess liquid through a sieve.",
+        "Stir in the egg, flour, salt, and black pepper right away.",
+        "Spoon batter onto a hot oiled skillet and fry 3 minutes per side until deep golden brown."
+      ],
+      "tips": "Grate the onion together with the potatoes—its juice prevents the grated potatoes from darkening.",
+      "gallery": [
+        {
+          "image": "deruny",
+          "caption": "Golden deruny served hot in a cast-iron skillet"
+        },
+        {
+          "image": "deruny",
+          "caption": "Crispy grated potato pancakes with sour cream"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "ukrainian-syrnyky-berries",
+      "title": "Pan-Seared Syrnyky with Blueberries",
+      "category": "Breakfast",
+      "image": "syrnyky",
+      "caption": "Fluffy golden cottage cheese pancakes topped with honey and fresh blueberries.",
+      "description": "Lightly sweetened farmer's cheese patties seared to a golden crust and served with blueberries and honey.",
+      "prepTime": 10,
+      "cookTime": 12,
+      "time": 22,
+      "servings": 2,
+      "difficulty": "Easy",
+      "calories": 360,
+      "rating": 4.9,
+      "likes": 79,
+      "saved": false,
+      "publishedAt": "2026-11-11",
+      "tags": [
+        "breakfast",
+        "desserts",
+        "vegetarian",
+        "quick-recipes",
+        "easy-recipes"
+      ],
+      "ingredients": [
+        "350 g dry cottage cheese",
+        "1 egg yolk",
+        "2 tbsp sugar and 1 tsp vanilla extract",
+        "3 tbsp flour plus extra for shaping",
+        "Fresh blueberries and honey for serving"
+      ],
+      "steps": [
+        "Mash cottage cheese with egg yolk, sugar, vanilla, and 3 tablespoons of flour.",
+        "Form thick round pucks and lightly coat both sides in flour.",
+        "Pan-fry over medium-low heat for 4–5 minutes per side until golden, then top with blueberries and honey."
+      ],
+      "tips": "Use only the egg yolk instead of the whole egg so the batter needs less flour and stays creamy inside.",
+      "gallery": [
+        {
+          "image": "syrnyky",
+          "caption": "Golden syrnyky with blueberries and honey"
+        },
+        {
+          "image": "syrnyky",
+          "caption": "Pan-seared cottage cheese pancakes close-up"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "korean-dolsot-bibimbap",
+      "title": "Korean Dolsot Bibimbap",
+      "category": "Main dishes",
+      "image": "bibimbap",
+      "caption": "Sizzling stone-pot rice bowl topped with seasoned vegetables, raw egg yolk, and sesame seeds.",
+      "description": "Warm steamed rice in a hot stone bowl layered with bean sprouts, radish, spinach, bracken fern, mushrooms, egg yolk, and gochujang.",
+      "prepTime": 25,
+      "cookTime": 20,
+      "time": 45,
+      "servings": 2,
+      "difficulty": "Medium",
+      "calories": 560,
+      "rating": 4.9,
+      "likes": 91,
+      "saved": false,
+      "publishedAt": "2026-11-14",
+      "tags": [
+        "main-dishes",
+        "healthy",
+        "high-protein",
+        "one-pot-meals"
+      ],
+      "ingredients": [
+        "2 cups cooked short-grain rice",
+        "100 g soybean sprouts and 100 g spinach, blanched",
+        "100 g julienned Korean radish seasoned with gochugaru",
+        "100 g shiitake mushrooms and sautéed fernbrake (gosari)",
+        "2 egg yolks, toasted sesame seeds, sesame oil, and gochujang"
+      ],
+      "steps": [
+        "Blanch spinach and soybean sprouts separately, squeeze dry, and season with sesame oil and garlic.",
+        "Sauté mushrooms, fernbrake, and seasoned radish until tender.",
+        "Brush stone bowls with sesame oil, add hot rice, arrange vegetables in sections, and top with an egg yolk and sesame seeds."
+      ],
+      "tips": "Brush the inside of the bowl with sesame oil before adding hot rice to get crispy golden rice at the bottom.",
+      "gallery": [
+        {
+          "image": "bibimbap",
+          "caption": "Dolsot bibimbap toppings before mixing"
+        },
+        {
+          "image": "bibimbap",
+          "caption": "Stone-pot rice bowl with egg yolk and sesame"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "spicy-kimchi-jjigae",
+      "title": "Spicy Kimchi Jjigae Stew",
+      "category": "Soups",
+      "image": "kimchi",
+      "caption": "Bubbling Korean aged-kimchi stew with tofu, mushrooms, and scallions in a clay pot.",
+      "description": "Deeply savory and spicy Korean stew simmered with fermented napa cabbage kimchi, tofu cubes, mushrooms, and scallions.",
+      "prepTime": 10,
+      "cookTime": 20,
+      "time": 30,
+      "servings": 2,
+      "difficulty": "Easy",
+      "calories": 410,
+      "rating": 4.8,
+      "likes": 71,
+      "saved": false,
+      "publishedAt": "2026-11-17",
+      "tags": [
+        "soups",
+        "healthy",
+        "high-protein",
+        "quick-recipes",
+        "easy-recipes",
+        "one-pot-meals"
+      ],
+      "ingredients": [
+        "250 g well-fermented kimchi with 60 ml kimchi juice",
+        "200 g firm or soft tofu, cut into rectangles",
+        "100 g sliced button or shiitake mushrooms",
+        "1 tbsp gochugaru (Korean chili flakes) and 2 cloves garlic",
+        "2 scallions, sliced, and 400 ml anchovy or vegetable broth"
+      ],
+      "steps": [
+        "Sauté chopped kimchi in a pot for 4 minutes until fragrant and softened.",
+        "Pour in broth and kimchi juice, add gochugaru and garlic, and boil for 12 minutes.",
+        "Lay tofu slices, mushrooms, and scallions on top, simmer 4 more minutes, and serve bubbling with rice."
+      ],
+      "tips": "Older, sourer kimchi gives kimchi jjigae a much richer tang and deeper umami flavor.",
+      "gallery": [
+        {
+          "image": "kimchi",
+          "caption": "Bubbling kimchi jjigae in an earthen pot"
+        },
+        {
+          "image": "kimchi",
+          "caption": "Aged kimchi stew with tofu and scallions"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "street-style-tteokbokki",
+      "title": "Korean Spicy Tteokbokki (Rice Cakes)",
+      "category": "Snacks",
+      "image": "tteokbokki",
+      "caption": "Chewy cylindrical rice cakes and fish cakes glazed in glossy gochujang sauce with sesame seeds.",
+      "description": "Popular Korean street-food rice cakes simmered with fish cakes in a bold sweet-and-spicy gochujang glaze.",
+      "prepTime": 10,
+      "cookTime": 15,
+      "time": 25,
+      "servings": 2,
+      "difficulty": "Easy",
+      "calories": 460,
+      "rating": 4.7,
+      "likes": 88,
+      "saved": true,
+      "publishedAt": "2026-11-20",
+      "tags": [
+        "snacks",
+        "main-dishes",
+        "quick-recipes",
+        "budget-meals",
+        "easy-recipes",
+        "one-pot-meals"
+      ],
+      "ingredients": [
+        "350 g Korean cylindrical rice cakes (garaetteok)",
+        "100 g Korean fish cakes, cut into triangles",
+        "2 tbsp gochujang and 1 tbsp gochugaru",
+        "1 tbsp soy sauce and 1.5 tbsp sugar or corn syrup",
+        "Toasted sesame seeds for garnish"
+      ],
+      "steps": [
+        "Soak rice cakes in warm water for 10 minutes if refrigerated.",
+        "Whisk gochujang, gochugaru, soy sauce, sugar, and 350 ml water in a wide skillet and bring to a boil.",
+        "Add rice cakes and fish cakes, simmering 8–10 minutes until the sauce thickens into a glossy glaze, then top with sesame seeds."
+      ],
+      "tips": "Stir frequently during the last 3 minutes so the starchy sauce coats the rice cakes without sticking.",
+      "gallery": [
+        {
+          "image": "tteokbokki",
+          "caption": "Glossy spicy tteokbokki with sesame seeds"
+        },
+        {
+          "image": "tteokbokki",
+          "caption": "Chewy rice cakes in sweet-spicy gochujang glaze"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "korean-beef-bulgogi",
+      "title": "Sweet & Savory Korean Beef Bulgogi",
+      "category": "Main dishes",
+      "image": "bulgogi",
+      "caption": "Thinly sliced marinated ribeye beef sizzling on a tabletop grill surrounded by banchan.",
+      "description": "Juicy caramelized Korean BBQ beef marinated in pear, soy sauce, garlic, and sesame oil, served with lettuce wraps and side dishes.",
+      "prepTime": 20,
+      "cookTime": 10,
+      "time": 30,
+      "servings": 3,
+      "difficulty": "Easy",
+      "calories": 490,
+      "rating": 4.9,
+      "likes": 95,
+      "saved": false,
+      "publishedAt": "2026-11-24",
+      "tags": [
+        "main-dishes",
+        "high-protein",
+        "quick-recipes",
+        "easy-recipes"
+      ],
+      "ingredients": [
+        "450 g thinly sliced ribeye or sirloin beef",
+        "3 tbsp soy sauce and 1.5 tbsp brown sugar",
+        "2 tbsp grated Asian pear or apple",
+        "1 tbsp toasted sesame oil and 3 cloves minced garlic",
+        "Fresh lettuce leaves, sliced garlic, and dipping sauce for serving"
+      ],
+      "steps": [
+        "Toss thin beef slices with soy sauce, brown sugar, grated pear, garlic, and sesame oil; marinate 20 minutes.",
+        "Sear beef on a hot grill pan or wide skillet for 3–4 minutes until caramelized.",
+        "Serve immediately with crisp lettuce leaves, pickled radish, and dipping sauce."
+      ],
+      "tips": "Freeze the beef for 25 minutes before slicing—it makes cutting paper-thin strips effortless.",
+      "gallery": [
+        {
+          "image": "bulgogi",
+          "caption": "Sizzling beef bulgogi on a tabletop grill"
+        },
+        {
+          "image": "bulgogi",
+          "caption": "Caramelized marinated ribeye with banchan"
+        }
+      ]
     }
   ],
-  "ingredients": [
+  "reviews": [
     {
       "id": 1,
-      "name": "200 g pasta"
+      "recipeId": 1,
+      "author": "Olena Kovalenko",
+      "rating": 5,
+      "date": "2026-10-14",
+      "text": "Rich, creamy, and ready in 35 minutes. A splash of pasta water made the sauce silky."
     },
     {
       "id": 2,
-      "name": "250 g chicken breast, cut into bite-sized pieces"
+      "recipeId": 1,
+      "author": "Taras Melnyk",
+      "rating": 4,
+      "date": "2026-10-18",
+      "text": "Added baby spinach at the end — turned out great."
     },
     {
       "id": 3,
-      "name": "150 ml cooking cream"
-    },
-    {
-      "id": 4,
-      "name": "50 g grated Parmesan cheese"
+      "recipeId": 2,
+      "author": "Iryna Bondarenko",
+      "rating": 5,
+      "date": "2026-10-19",
+      "text": "Super fresh and light, took less than 10 minutes to put together."
     },
     {
       "id": 5,
-      "name": "2 garlic cloves, minced"
+      "recipeId": 10,
+      "author": "Daryna Hnatyuk",
+      "rating": 5,
+      "date": "2026-11-04",
+      "text": "The splash of vinegar kept the borshch deep ruby red. Incredible flavor the next day too!"
     },
     {
       "id": 6,
-      "name": "15 ml olive oil"
+      "recipeId": 11,
+      "author": "Solomiia Bondar",
+      "rating": 5,
+      "date": "2026-11-07",
+      "text": "Thin tender dough and juicy cherry filling—served with sour cream just like homemade."
     },
     {
       "id": 7,
-      "name": "Salt and black pepper, to taste"
+      "recipeId": 14,
+      "author": "Soojin Park",
+      "rating": 5,
+      "date": "2026-11-16",
+      "text": "Balanced gochujang sauce and great texture contrast with the crispy rice at the bottom."
     },
     {
       "id": 8,
-      "name": "Fresh parsley, to serve"
+      "recipeId": 16,
+      "author": "Alina Moroz",
+      "rating": 5,
+      "date": "2026-11-22",
+      "text": "Super chewy rice cakes and just the right level of heat in 20 minutes."
     }
   ],
   "tags": [
     {
-      "id": 1,
-      "name": "Main dishes"
+      "id": "breakfast",
+      "label": "Breakfast",
+      "group": "meal"
     },
     {
-      "id": 2,
-      "name": "Quick recipes"
+      "id": "snacks",
+      "label": "Snacks",
+      "group": "meal"
     },
     {
-      "id": 3,
-      "name": "Healthy"
+      "id": "main-dishes",
+      "label": "Main dishes",
+      "group": "meal"
     },
     {
-      "id": 4,
-      "name": "Vegetarian"
+      "id": "soups",
+      "label": "Soups",
+      "group": "meal"
+    },
+    {
+      "id": "drinks",
+      "label": "Drinks",
+      "group": "meal"
+    },
+    {
+      "id": "desserts",
+      "label": "Desserts",
+      "group": "meal"
+    },
+    {
+      "id": "salads",
+      "label": "Salads",
+      "group": "meal"
+    },
+    {
+      "id": "healthy",
+      "label": "Healthy",
+      "group": "lifestyle"
+    },
+    {
+      "id": "vegetarian",
+      "label": "Vegetarian",
+      "group": "lifestyle"
+    },
+    {
+      "id": "vegan",
+      "label": "Vegan",
+      "group": "lifestyle"
+    },
+    {
+      "id": "low-calorie",
+      "label": "Low-calorie",
+      "group": "lifestyle"
+    },
+    {
+      "id": "high-protein",
+      "label": "High-protein",
+      "group": "lifestyle"
+    },
+    {
+      "id": "quick-recipes",
+      "label": "Quick recipes",
+      "group": "convenience"
+    },
+    {
+      "id": "budget-meals",
+      "label": "Budget meals",
+      "group": "convenience"
+    },
+    {
+      "id": "easy-recipes",
+      "label": "Easy recipes",
+      "group": "convenience"
+    },
+    {
+      "id": "one-pot-meals",
+      "label": "One-pot meals",
+      "group": "convenience"
+    },
+    {
+      "id": "baking",
+      "label": "Baking",
+      "group": "convenience"
     }
   ],
-  "favorites": [
-    {
-      "id": 1,
-      "recipeId": 1,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "recipeId": 2,
-      "userId": 1
-    },
-    {
-      "id": 3,
-      "recipeId": 3,
-      "userId": 1
-    },
-    {
-      "id": 4,
-      "recipeId": 4,
-      "userId": 1
-    }
-  ]
+  "submissions": []
 }

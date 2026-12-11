@@ -1,0 +1,35 @@
+@use '../abstracts/variables' as *;
+
+:where(main) select {
+    appearance: none;
+    background-color: $surface;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M1.4 0 6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+    background-size: 12px 8px;
+    border: 1px solid rgb(178 52 251 / 45%);
+    border-radius: $radius-small;
+    color: $text;
+    color-scheme: dark;
+    cursor: pointer;
+    font: inherit;
+    min-height: $control-height;
+    outline: none;
+    padding: 8px 38px 8px 14px;
+    transition: border-color $duration ease, box-shadow $duration ease, background-color $duration ease;
+}
+
+:where(main) select:where(:hover) {
+    border-color: $accent;
+}
+
+:where(main) select:where(:focus, :focus-visible) {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgb(178 52 251 / 32%);
+    outline: none;
+}
+
+:where(select) option {
+    background-color: $surface-raised;
+    color: $text;
+}

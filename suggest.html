@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('src/components/head.ejs') %>
+</head>
+<body class="ck-page ck-page--suggest">
+    <%- include('src/components/header.ejs') %>
+    <main class="ck-main" id="main-content" tabindex="-1">
+        <p class="ck-toast" data-toast-status role="status" aria-live="polite"></p>
+        <p class="ck-breadcrumb"><a href="./cookbook.html">← Back to cookbook</a></p>
+
+        <section class="ck-catalog-intro" aria-labelledby="suggest-recipe-title">
+            <h1 class="ck-catalog-intro__title" id="suggest-recipe-title">Suggest a Recipe</h1>
+            <p>Share your favorite homemade dish with the Cookly community. Your draft is saved automatically while you type.</p>
+        </section>
+
+        <section class="ck-collection ck-submit-section" aria-label="Recipe submission form">
+            <form class="ck-submit-form" data-recipe-form novalidate>
+                <div class="ck-form__field">
+                    <label class="ck-form__label" for="recipe-form-title">Recipe title</label>
+                    <input class="ck-form__input"
+                           id="recipe-form-title"
+                           name="title"
+                           type="text"
+                           required
+                           minlength="3"
+                           maxlength="80"
+                           pattern="^[A-Za-z0-9 ,.'&()-]+$"
+                           placeholder="e.g. Lemon Garlic Pasta"
+                           aria-describedby="error-recipe-title">
+                    <p class="ck-form__error" id="error-recipe-title" data-error-for="title" aria-live="polite"></p>
+                </div>
+
+                <div class="ck-form__field">
+                    <label class="ck-form__label" for="recipe-form-category">Category</label>
+                    <select class="ck-form__input"
+                            id="recipe-form-category"
+                            name="category"
+                            required
+                            aria-describedby="error-recipe-category">
+                        <option value="">Select category</option>
+                        <option value="Main dishes">Main dishes</option>
+                        <option value="Salads">Salads</option>
+                        <option value="Bowls">Bowls</option>
+                        <option value="Soups">Soups</option>
+                    </select>
+                    <p class="ck-form__error" id="error-recipe-category" data-error-for="category" aria-live="polite"></p>
+                </div>
+
+                <div class="ck-form__field">
+                    <label class="ck-form__label" for="recipe-form-time">Cooking time (minutes)</label>
+                    <input class="ck-form__input"
+                           id="recipe-form-time"
+                           name="time"
+                           type="number"
+                           required
+                           min="5"
+                           max="300"
+                           placeholder="25"
+                           aria-describedby="error-recipe-time">
+                    <p class="ck-form__error" id="error-recipe-time" data-error-for="time" aria-live="polite"></p>
+                </div>
+
+                <div class="ck-form__field">
+                    <label class="ck-form__label" for="recipe-form-email">Your email</label>
+                    <input class="ck-form__input"
+                           id="recipe-form-email"
+                           name="email"
+                           type="email"
+                           required
+                           maxlength="100"
+                           placeholder="cook@example.com"
+                           aria-describedby="error-recipe-email">
+                    <p class="ck-form__error" id="error-recipe-email" data-error-for="email" aria-live="polite"></p>
+                </div>
+
+                <div class="ck-form__field">
+                    <label class="ck-form__label" for="recipe-form-description">Short description &amp; key ingredients</label>
+                    <textarea class="ck-form__input"
+                              id="recipe-form-description"
+                              name="description"
+                              rows="4"
+                              required
+                              minlength="15"
+                              maxlength="400"
+                              placeholder="Describe the main ingredients and cooking steps..."
+                              aria-describedby="error-recipe-description"></textarea>
+                    <p class="ck-form__error" id="error-recipe-description" data-error-for="description" aria-live="polite"></p>
+                </div>
+
+                <button class="ck-card__button" type="submit">Submit recipe</button>
+                <p class="ck-form__status" data-status role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <%- include('src/components/footer.ejs') %>
+</body>
+</html>

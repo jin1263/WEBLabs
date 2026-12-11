@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "dev:vite": "vite --host 127.0.0.1",
-    "dev:api": "json-server --watch api/db.json --routes api/routes.json --host 127.0.0.1 --port 5174",
+    "dev:api": "json-server --watch api/db.json --routes api/routes.json --host 127.0.0.1 --port 5174 --delay 300",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:api\"",
     "lint": "eslint .",
     "validate": "html-validate \"dist/*.html\"",
@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@fontsource/istok-web": "^5.3.0",
-    "axios": "^1.7.2",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.11"
   }
 }

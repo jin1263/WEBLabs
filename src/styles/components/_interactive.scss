@@ -1,0 +1,89 @@
+.ck-card--skeleton {
+    animation: ck-skeleton-pulse 1.2s ease-in-out infinite;
+    background: linear-gradient(90deg, #eceae4 25%, #f6f5f1 50%, #eceae4 75%);
+    background-size: 200% 100%;
+    border-radius: 0.75rem;
+    min-height: 22rem;
+}
+
+@keyframes ck-skeleton-pulse {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.ck-recipe-list__state {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+}
+
+.ck-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.ck-pagination__button {
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    min-width: 2.5rem;
+    padding: 0.5rem 0.85rem;
+}
+
+.ck-pagination__button:where([aria-current='page']) {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.ck-pagination__button:where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.ck-submit-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+}
+
+.ck-form__field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.ck-form__input,
+.ck-filters__select {
+    border: 1px solid #b8b5ad;
+    border-radius: 0.5rem;
+    font: inherit;
+    padding: 0.6rem 0.75rem;
+}
+
+.ck-form__input:where([aria-invalid='true']) {
+    border-color: #b42318;
+}
+
+.ck-form__error {
+    color: #b42318;
+    font-size: 0.875rem;
+    margin: 0;
+    min-height: 1.25rem;
+}
+
+.ck-form__status,
+.ck-toast {
+    font-weight: 600;
+    margin: 0.5rem 0;
+}

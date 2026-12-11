@@ -1,27 +1,43 @@
 <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <%- include('src/components/head.ejs') %>
-        </head>
-        <body class="ck-page ck-page--cookbook">
-          <%- include('src/components/header.ejs') %>
-          <main class="ck-main" id="main-content" tabindex="-1">
+<html lang="en">
+<head>
+    <%- include('src/components/head.ejs') %>
+</head>
+<body class="ck-page ck-page--cookbook">
+    <%- include('src/components/header.ejs') %>
+    <main class="ck-main" id="main-content" tabindex="-1">
+        <p class="ck-toast" data-toast-status role="status" aria-live="polite"></p>
 
-<section class="ck-catalog-intro" aria-labelledby="cookbook-title">
-  <h1 class="ck-catalog-intro__title" id="cookbook-title" data-i18n="cookbook.title"><%= t.cookbook.title %></h1>
-  <p data-i18n="cookbook.intro"><%= t.cookbook.intro %></p>
-  <%- include('src/components/search.ejs', { searchId: 'cookbook-search' }) %>
-</section>
-<%- include('src/components/filters.ejs', { filterPage: 'cookbook' }) %>
-<section class="ck-collection" aria-labelledby="finds-title">
-  <div class="ck-section-heading">
-  <h2 class="ck-collection__title" id="finds-title" data-i18n="cookbook.finds"><%= t.cookbook.finds %></h2>
-  </div>
-  <%- include('src/components/recipe-list.ejs', { cards: [...recipes, ...recipes, ...recipes, ...recipes], listId: 'finds' }) %>
-  <%- include('src/components/load-more.ejs', { listId: 'finds', moreCards: recipes }) %>
-</section>
+        <div data-list-view>
+            <section class="ck-catalog-intro" aria-labelledby="cookbook-title">
+                <h1 class="ck-catalog-intro__title" id="cookbook-title" data-i18n="cookbook.title"><%= t.cookbook.title %></h1>
+                <p data-i18n="cookbook.intro"><%= t.cookbook.intro %></p>
+                <%- include('src/components/search.ejs', { searchId: 'cookbook-search' }) %>
+            </section>
 
-          </main>
-          <%- include('src/components/footer.ejs') %>
-        </body>
-        </html>
+            <%- include('src/components/filters.ejs', { filterPage: 'cookbook' }) %>
+
+            <section class="ck-collection" aria-labelledby="finds-title">
+                <div class="ck-section-heading">
+                    <h2 class="ck-collection__title" id="finds-title" data-i18n="cookbook.finds"><%= t.cookbook.finds %></h2>
+                    <label class="u-visually-hidden" for="cookbook-sort">Sort by</label>
+                    <select class="ck-filters__select" id="cookbook-sort" name="sort" data-filter-sort>
+                        <option value="publishedAt:desc">Newest first</option>
+                        <option value="time:asc">Cooking time: fastest</option>
+                        <option value="time:desc">Cooking time: longest</option>
+                        <option value="calories:asc">Calories: low to high</option>
+                        <option value="rating:desc">Highest rated</option>
+                        <option value="likes:desc">Most saved</option>
+                    </select>
+                </div>
+                <ul class="ck-recipe-list" id="finds-list" aria-live="polite"></ul>
+                <nav class="ck-pagination" aria-label="Recipes pagination" data-paginator></nav>
+            </section>
+        </div>
+
+        <div data-details-view hidden>
+            <%- include('src/components/recipe-details.ejs') %>
+        </div>    </main>
+    <%- include('src/components/footer.ejs') %>
+</body>
+</html>

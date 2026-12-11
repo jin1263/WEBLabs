@@ -1,1 +1,10 @@
-{"/topic10/recipes": "/recipes", "/topic10/recipes/:id": "/recipes/:id", "/topic10/ingredients": "/ingredients", "/topic10/tags": "/tags", "/topic10/favorites": "/favorites"}
+{
+  "/topic10/recipes": "/recipes",
+  "/topic10/recipes/:id": "/recipes/:id",
+  "/topic10/ingredients": "/ingredients",
+  "/topic10/tags": "/tags",
+  "/topic10/favorites": "/favorites",
+  "/topic10/reviews": "/reviews",
+  "/topic10/reviews/:id": "/reviews/:id",
+  "/topic10/submissions": "/submissions"
+}

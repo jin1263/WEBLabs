@@ -1,0 +1,60 @@
+<div class="ck-recipe ck-recipe--state" data-details-state hidden></div>
+<div data-details-content>
+<p class="ck-breadcrumb"><a href="./cookbook.html" data-details-back data-i18n="recipe.backToCookbook"><%= t.recipe.backToCookbook %></a></p>
+<article class="ck-recipe" data-details-article aria-labelledby="recipe-title" itemscope itemtype="https://schema.org/Recipe">
+  <header class="ck-recipe__header">
+    <figure class="ck-recipe__photo" itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+      <link itemprop="contentUrl" href="./src/assets/img/pasta-960.jpg">
+      <%- include('responsive-image.ejs', { image: recipe.image, alt: recipe.imageAlt || recipe.title || 'Recipe photo', sizes: '(max-width: 767px) 90vw, 640px', width: 640, height: 426, eager: true }) %>
+      <%- include('save-button.ejs', { titleId: 'recipe-title', extraClass: 'ck-save--bookmark ck-recipe__bookmark' }) %>
+      <figcaption data-details-caption></figcaption>
+    </figure>
+    <h1 class="ck-recipe__title" id="recipe-title" itemprop="name"><%= recipe.title || 'Recipe details' %></h1>
+    <p class="ck-recipe__description" itemprop="description"><%= recipe.description || '' %></p>
+    <dl class="ck-recipe__facts">
+      <dt data-i18n="recipe.prepTime"><%= t.recipe.prepTime %></dt><dd><time datetime="PT10M" itemprop="prepTime" data-fact="prepTime"></time></dd>
+      <dt data-i18n="recipe.cookTime"><%= t.recipe.cookTime %></dt><dd><time datetime="PT25M" itemprop="cookTime" data-fact="cookTime"></time></dd>
+      <dt data-i18n="recipe.totalTime"><%= t.recipe.totalTime %></dt><dd><time datetime="PT35M" itemprop="totalTime" data-fact="totalTime"><%= recipe.time ? recipe.time + ' min' : '' %></time></dd>
+      <dt data-i18n="recipe.servings"><%= t.recipe.servings %></dt><dd itemprop="recipeYield" data-fact="servings"><%= recipe.servings || '' %></dd>
+      <dt data-i18n="recipe.difficulty"><%= t.recipe.difficulty %></dt><dd data-fact="difficulty"><%= recipe.difficulty || '' %></dd>
+    </dl>
+  </header>
+  <section class="ck-recipe__ingredients" aria-labelledby="ingredients-title">
+    <h2 id="ingredients-title" data-i18n="recipe.ingredientsTitle"><%= t.recipe.ingredientsTitle %></h2>
+    <ul class="ck-recipe__ingredient-list"></ul>
+  </section>
+  <section class="ck-recipe__instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title" data-i18n="recipe.instructions"><%= t.recipe.instructions %></h2>
+    <ol class="ck-recipe__steps"></ol>
+  </section>
+  <aside class="ck-recipe__tips" aria-labelledby="tips-title">
+    <h2 id="tips-title" data-i18n="recipe.tips"><%= t.recipe.tips %></h2>
+    <p data-details-tips></p>
+  </aside>
+</article>
+<aside class="ck-recipe-sidebar" aria-label="<%= t.recipe.moreAbout %>" data-i18n-aria-label="recipe.moreAbout">
+  <section class="ck-tags" aria-labelledby="tags-title">
+    <h2 id="tags-title" data-i18n="recipe.tags"><%= t.recipe.tags %></h2>
+    <ul class="ck-tags__list">
+      <% (recipe.tags || []).forEach((tag) => { %>
+      <li class="ck-tags__item"><a href="./cookbook.html" data-i18n="tags.<%= tag %>"><%= t.tags[tag] || tag %></a></li>
+      <% }); %>
+    </ul>
+  </section>
+  <section class="ck-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-i18n="recipe.gallery"><%= t.recipe.gallery %></h2>
+    <figure class="ck-gallery__item">
+      <%- include('responsive-image.ejs', { image: recipe.image || 'pasta', alt: recipe.title || 'Recipe gallery photo', sizes: '(max-width: 767px) 90vw, 320px', width: 320, height: 214, eager: false }) %>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="ck-gallery__item">
+      <%- include('responsive-image.ejs', { image: 'salad', alt: 'Serving suggestion', sizes: '(max-width: 767px) 90vw, 320px', width: 320, height: 214, eager: false }) %>
+      <figcaption></figcaption>
+    </figure>
+  </section>
+</aside>
+<section class="ck-reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title" data-i18n="recipe.reviews"><%= t.recipe.reviews %></h2>
+  <ul class="ck-reviews__list"></ul>
+</section>
+</div>

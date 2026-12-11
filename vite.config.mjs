@@ -10,9 +10,9 @@ const pages = {
     'cookbook.html': { key: 'cookbook' },
     'recipe.html': { key: 'recipe' },
     'saved.html': { key: 'saved' },
+    'suggest.html': { key: 'suggest' },
 };
 
-// EJS runs in Node at development/build time; dist contains ordinary HTML.
 function cooklyTemplates() {
     return {
         name: 'cookly-ejs',
